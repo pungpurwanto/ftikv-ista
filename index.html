@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTIKV - ISTA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ista: {
+                            navy: '#0f2447',
+                            navyLight: '#183666',
+                            gold: '#d4a017',
+                            goldDark: '#b3850e',
+                            goldLight: '#fef9e7',
+                            slate: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #0f2447;
+            background-image:
+                radial-gradient(rgba(212, 160, 23, 0.14) 1px, transparent 1px),
+                linear-gradient(135deg, rgba(15, 36, 71, 0.98) 0%, rgba(24, 54, 102, 0.94) 100%);
+            background-size: 28px 28px, 100% 100%;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script>
+        /**
+         * Chained asset fallback handler for GitHub Pages assets/ files.
+         * Tries .jpec -> .jpg -> .jpeg -> .png, then hides <img> and reveals initials badge.
+         */
+        function handleAssetFallback(img) {
+            if (!img) return;
+            const queue = String(img.dataset.fallbacks || '')
+                .split(',')
+                .map(function (s) { return s.trim(); })
+                .filter(Boolean);
+            const idx = Number(img.dataset.fallbackIdx || '0');
+
+            if (idx < queue.length) {
+                img.dataset.fallbackIdx = String(idx + 1);
+                img.src = queue[idx];
+                return;
+            }
+
+            img.onerror = null;
+            img.classList.add('hidden');
+            const badge = img.parentElement ? img.parentElement.querySelector('[data-fallback-initials]') : null;
+            if (badge) {
+                badge.classList.remove('hidden');
+            }
+        }
+    </script>
+</head>
+<body class="bg-ista-slate text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- ======================== 1. HEADER & NAVIGASI ======================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Identity -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 rounded-xl bg-ista-navy flex items-center justify-center text-ista-gold shadow-md group-hover:scale-105 transition-transform overflow-hidden border border-ista-gold/30">
+                        <img
+                            src="assets/logo-ista.jpec"
+                            alt="Logo ISTA"
+                            data-fallbacks="assets/logo-ista.jpg,assets/logo-ista.jpeg,assets/logo-ista.png"
+                            onerror="handleAssetFallback(this)"
+                            class="w-full h-full object-contain p-1 bg-white"
+                        >
+                        <span data-fallback-initials class="hidden text-[11px] font-extrabold tracking-tight text-ista-gold">ISTA</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-ista-navy leading-none">
+                            FTIKV <span class="text-ista-goldDark">ISTA</span>
+                        </span>
+                        <span data-i18n="brand_sub" class="text-[10px] sm:text-xs font-medium text-slate-500 mt-0.5 leading-tight max-w-[180px] sm:max-w-none truncate">
+                            Fakultas Teknologi Informasi & Komunikasi Visual
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation (Option 1: 6 Top-Level Items) -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600">
+                    <a href="#beranda" data-i18n="nav_home" class="hover:text-ista-navy transition-colors">Beranda</a>
+                    <div class="relative group" id="profileDropdownWrapper">
+                        <button type="button" id="profileDropdownBtn" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 hover:text-ista-navy transition-colors py-2 focus:outline-none">
+                            <span data-i18n="nav_profile">Profil</span>
+                            <i data-lucide="chevron-down" id="profileDropdownChevron" class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+                        <div id="profileDropdownMenu" class="hidden group-hover:block absolute left-0 top-full pt-2 w-72 z-50">
+                            <div class="bg-white rounded-xl border border-slate-200 shadow-xl py-2 overflow-hidden">
+                                <a href="#vmts" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-ista-slate hover:text-ista-navy transition-colors">
+                                    <i data-lucide="compass" class="w-4 h-4 text-ista-goldDark shrink-0"></i>
+                                    <span data-i18n="nav_vmts_full">VMTS 2040</span>
+                                </a>
+                                <a href="#pimpinan" class="dropdown-item flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-ista-slate hover:text-ista-navy transition-colors">
+                                    <i data-lucide="users" class="w-4 h-4 text-ista-goldDark shrink-0"></i>
+                                    <span data-i18n="nav_leadership_full">Pimpinan FTIKV & Program Studi</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#prodi" data-i18n="nav_prodi" class="hover:text-ista-navy transition-colors">Program Studi</a>
+                    <a href="#lab-virtual" data-i18n="nav_lab" class="hover:text-ista-navy transition-colors">Lab Virtual</a>
+                    <a href="#berita" data-i18n="nav_news" class="hover:text-ista-navy transition-colors">Berita</a>
+                    <a href="#kontak" data-i18n="nav_contact" class="hover:text-ista-navy transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Bilingual Toggle (ID | EN) & Mobile Menu Button -->
+                <div class="flex items-center gap-2.5">
+                    <div class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[11px] font-bold shadow-sm" role="group" aria-label="Language Switcher">
+                        <button type="button" id="langBtn-id" class="px-2.5 py-1 rounded-md bg-ista-navy text-ista-gold transition-all">ID</button>
+                        <button type="button" id="langBtn-en" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-ista-navy transition-all">EN</button>
+                    </div>
+                    <button type="button" id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Open Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1.5 shadow-lg">
+            <a href="#beranda" data-i18n="nav_home" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-ista-slate">Beranda</a>
+            <div class="pt-1 pb-1">
+                <div data-i18n="nav_profile" class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">Profil</div>
+                <div class="pl-4 space-y-1 border-l-2 border-ista-gold/50 ml-3">
+                    <a href="#vmts" data-i18n="nav_vmts_full" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-ista-slate">VMTS 2040</a>
+                    <a href="#pimpinan" data-i18n="nav_leadership_full" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-ista-slate">Pimpinan FTIKV & Program Studi</a>
+                </div>
+            </div>
+            <a href="#prodi" data-i18n="nav_prodi" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-ista-slate">Program Studi</a>
+            <a href="#lab-virtual" data-i18n="nav_lab" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-ista-slate">Lab Virtual</a>
+            <a href="#berita" data-i18n="nav_news" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-ista-slate">Berita</a>
+            <a href="#kontak" data-i18n="nav_contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-ista-slate">Kontak</a>
+        </div>
+    </header>
+
+    <!-- ======================== 2. HERO SECTION (#beranda) ======================== -->
+    <section id="beranda" class="hero-pattern text-white relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-ista-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-semibold text-ista-gold">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span data-i18n="hero_badge">FTIKV - ISTA • Menuju Capaian Nasional Tahun 2040</span>
+                    </div>
+                    <h1 data-cms="heroTitle" class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Fakultas Teknologi Informasi dan Komunikasi Visual
+                    </h1>
+                    <p data-cms="heroSubtitle" class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Institut Sains dan Teknologi Al-Kamal Jakarta — Unggul, Inovatif, dan Berjiwa Kewirausahaan Berlandaskan Iman dan Taqwa (IMTAQ).
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#prodi" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-ista-gold hover:bg-ista-goldDark text-ista-navy font-bold text-sm shadow-lg shadow-ista-gold/20 transition-all">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            <span data-i18n="hero_cta_prodi">Jelajahi Program Studi</span>
+                        </a>
+                        <a href="#lab-virtual" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm backdrop-blur-sm transition-all">
+                            <i data-lucide="monitor" class="w-4 h-4 text-ista-gold"></i>
+                            <span data-i18n="hero_cta_lab">Akses Lab Virtual</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-ista-gold">2040</div>
+                            <div data-i18n="stat_target" class="text-xs text-slate-300 mt-0.5">Target Nasional</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-ista-gold">S1</div>
+                            <div data-i18n="stat_prodi" class="text-xs text-slate-300 mt-0.5">IF, SI & DKV</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-ista-gold">OBE</div>
+                            <div data-i18n="stat_obe" class="text-xs text-slate-300 mt-0.5">Berbasis IMTAQ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic News Highlight Slider -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-ista-gold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-ista-gold animate-pulse"></span>
+                                <span data-i18n="slider_title">Sorotan Berita</span>
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="prevSlideBtn" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" aria-label="Previous Slide">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" id="nextSlideBtn" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors" aria-label="Next Slide">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="heroSliderContent" class="space-y-4 min-h-[200px] flex flex-col justify-between"></div>
+                        <div id="heroSliderDots" class="flex items-center gap-1.5 mt-4 pt-3 border-t border-white/10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 3. PROFIL & VMTS 2040 (#vmts) ======================== -->
+    <section id="vmts" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 data-i18n="vmts_heading" class="font-display text-3xl sm:text-4xl font-extrabold text-ista-navy tracking-tight">
+                    Profil & VMTS 2040
+                </h2>
+                <p data-i18n="vmts_subheading" class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Visi, 4 Misi, 4 Tujuan, 4 Sasaran Strategis, dan Kompetensi Utama Menuju Capaian Nasional Tahun 2040.
+                </p>
+            </div>
+
+            <div class="rounded-2xl bg-ista-slate border border-slate-200 overflow-hidden shadow-sm">
+                <div class="flex flex-wrap border-b border-slate-200 bg-white">
+                    <button type="button" data-vmts-tab="visi" class="vmts-tab-btn flex-1 min-w-[110px] px-4 py-3.5 text-xs sm:text-sm font-bold text-ista-navy border-b-2 border-ista-gold bg-ista-goldLight/70 transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> <span data-i18n="tab_visi">Visi</span>
+                    </button>
+                    <button type="button" data-vmts-tab="misi" class="vmts-tab-btn flex-1 min-w-[110px] px-4 py-3.5 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="compass" class="w-4 h-4"></i> <span data-i18n="tab_misi">Misi</span>
+                    </button>
+                    <button type="button" data-vmts-tab="tujuan" class="vmts-tab-btn flex-1 min-w-[110px] px-4 py-3.5 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="target" class="w-4 h-4"></i> <span data-i18n="tab_tujuan">Tujuan</span>
+                    </button>
+                    <button type="button" data-vmts-tab="sasaran" class="vmts-tab-btn flex-1 min-w-[150px] px-4 py-3.5 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i> <span data-i18n="tab_sasaran">Sasaran Strategis</span>
+                    </button>
+                    <button type="button" data-vmts-tab="kompetensi" class="vmts-tab-btn flex-1 min-w-[150px] px-4 py-3.5 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="award" class="w-4 h-4"></i> <span data-i18n="tab_kompetensi">Kompetensi Utama</span>
+                    </button>
+                </div>
+
+                <div id="vmtsTabContent" class="p-6 sm:p-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 4. PROGRAM STUDI SARJANA (S1) (#prodi) ======================== -->
+    <section id="prodi" class="py-16 sm:py-24 bg-ista-slate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 data-i18n="prodi_heading" class="font-display text-3xl sm:text-4xl font-extrabold text-ista-navy tracking-tight">
+                    Program Studi Sarjana (S1)
+                </h2>
+                <p data-i18n="prodi_subheading" class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Visi, Misi, Tujuan, Sasaran Strategis, Kompetensi Lulusan, dan Mata Kuliah Inti.
+                </p>
+            </div>
+
+            <div id="prodiGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+
+            <!-- Vertical Alignment Matrix -->
+            <div class="mt-20">
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <span data-i18n="matrix_badge" class="inline-block px-3 py-1 rounded-full bg-white border border-slate-200 text-ista-navy font-bold text-xs uppercase tracking-wider mb-2">
+                        Keselarasan Vertikal & Horizontal
+                    </span>
+                    <h3 data-i18n="matrix_heading" class="font-display text-2xl sm:text-3xl font-extrabold text-ista-navy tracking-tight">
+                        Matriks Keselarasan Vertikal VMTS (FTIKV – IF – SI – DKV)
+                    </h3>
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[820px]" id="alignmentMatrixTable"></table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 5. LAB VIRTUAL & FASILITAS PRAKTIKUM (#lab-virtual) ======================== -->
+    <section id="lab-virtual" class="py-16 sm:py-24 bg-ista-navy text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span data-i18n="lab_badge" class="inline-block px-3 py-1 rounded-full bg-white/10 text-ista-gold font-bold text-xs uppercase tracking-wider mb-3">
+                    Ekosistem Praktikum Digital
+                </span>
+                <h2 data-i18n="lab_heading" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+                    Lab Virtual & Fasilitas Praktikum
+                </h2>
+                <p data-i18n="lab_subheading" class="text-slate-300 mt-3 text-sm sm:text-base">
+                    Fasilitas laboratorium modern terintegrasi untuk mendukung praktikum, riset terapan, dan pengembangan karya mahasiswa FTIKV.
+                </p>
+            </div>
+            <div id="labGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ======================== 6. PIMPINAN FTIKV DAN PROGRAM STUDI (#pimpinan) ======================== -->
+    <section id="pimpinan" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 data-i18n="leadership_heading" class="font-display text-3xl sm:text-4xl font-extrabold text-ista-navy tracking-tight">
+                    Pimpinan FTIKV dan Program Studi
+                </h2>
+                <p data-i18n="leadership_subheading" class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Struktur pimpinan Fakultas Teknologi Informasi dan Komunikasi Visual serta Program Studi (IF, SI, dan DKV).
+                </p>
+            </div>
+            <div id="leadershipGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- ======================== 7. BERITA & AGENDA (#berita) ======================== -->
+    <section id="berita" class="py-16 sm:py-24 bg-ista-slate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span data-i18n="news_badge" class="inline-block px-3 py-1 rounded-full bg-ista-goldLight text-ista-navy font-bold text-xs uppercase tracking-wider mb-3">
+                        Informasi Terkini
+                    </span>
+                    <h2 data-i18n="news_heading" class="font-display text-3xl sm:text-4xl font-extrabold text-ista-navy tracking-tight">
+                        Berita & Agenda
+                    </h2>
+                </div>
+                <button type="button" id="adminShortcutBtn" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ista-navy hover:bg-ista-navyLight text-white text-xs font-bold shadow transition-all">
+                    <i data-lucide="settings" class="w-4 h-4 text-ista-gold"></i>
+                    <span data-i18n="btn_manage_news">Kelola Berita (Admin)</span>
+                </button>
+            </div>
+            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ======================== 8. KONTAK, ALAMAT & LOKASI KAMPUS (#kontak) ======================== -->
+    <section id="kontak" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span data-i18n="contact_badge" class="inline-block px-3 py-1 rounded-full bg-ista-goldLight text-ista-navy font-bold text-xs uppercase tracking-wider mb-3">
+                    Layanan Informasi
+                </span>
+                <h2 data-i18n="contact_heading" class="font-display text-3xl sm:text-4xl font-extrabold text-ista-navy tracking-tight">
+                    Kontak, Alamat & Lokasi Kampus
+                </h2>
+                <p data-i18n="contact_subheading" class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Hubungi FTIKV - ISTA untuk informasi akademik, PMB, kerja sama, maupun fasilitas laboratorium.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-ista-slate border border-slate-200 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-ista-navy text-ista-gold flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="contact_addr_label" class="font-bold text-ista-navy text-sm mb-1">Alamat Kampus</h4>
+                                <p data-cms="address" class="text-xs text-slate-600 leading-relaxed">
+                                    Jl. Raya Al-Kamal No. 2, Kedoya Selatan, Kebon Jeruk, Jakarta Barat 11520
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-ista-slate border border-slate-200 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-ista-navy text-ista-gold flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="contact_phone_label" class="font-bold text-ista-navy text-sm mb-1">WhatsApp</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    <a id="contactPhoneLink" href="tel:+6281519045918" data-cms="phone" class="font-semibold text-ista-navy hover:underline">WA 0815-1904-5918</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-ista-slate border border-slate-200 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-ista-navy text-ista-gold flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="contact_email_label" class="font-bold text-ista-navy text-sm mb-1">Email Resmi</h4>
+                                <a id="contactEmailLink" data-cms="email" href="mailto:ftikv@ista.ac.id" class="text-xs font-semibold text-blue-700 hover:underline">
+                                    ftikv@ista.ac.id
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-ista-slate border border-slate-200 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-ista-navy text-ista-gold flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="contact_hours_label" class="font-bold text-ista-navy text-sm mb-1">Jam Layanan Akademik</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    <span data-cms="hoursWeekday">Senin–Jumat: 08.00–16.00 WIB</span><br>
+                                    <span data-cms="hoursSaturday">Sabtu: 08.00–12.00 WIB</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Embed -->
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-ista-slate">
+                        <div class="relative w-full h-72 sm:h-80">
+                            <iframe
+                                title="Institut Sains dan Teknologi Al-Kamal Location"
+                                src="https://maps.google.com/maps?q=Institut%20Sains%20dan%20Teknologi%20Al-Kamal%20Kedoya%20Jakarta%20Barat&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+                                <i data-lucide="navigation" class="w-4 h-4 text-ista-gold"></i>
+                                Institut Sains dan Teknologi Al-Kamal (ISTA)
+                            </span>
+                            <a href="https://maps.google.com/?q=Institut+Sains+dan+Teknologi+Al-Kamal+Kedoya+Jakarta+Barat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-ista-navy hover:bg-ista-navyLight text-white text-xs font-bold transition-colors shadow-sm">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-ista-gold"></i>
+                                <span data-i18n="btn_open_maps">Buka di Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Contact Form -->
+                <div class="lg:col-span-5">
+                    <form id="contactForm" class="p-6 sm:p-8 rounded-2xl bg-ista-slate border border-slate-200 shadow-sm space-y-5">
+                        <div>
+                            <h3 data-i18n="form_title" class="text-xl font-extrabold text-ista-navy">Pesan Cepat</h3>
+                            <p data-i18n="form_subtitle" class="text-xs text-slate-500 mt-1">Kirimkan pertanyaan atau pesan Anda langsung kepada tim layanan FTIKV - ISTA.</p>
+                        </div>
+                        <div>
+                            <label for="contactName" data-i18n="form_name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+                            <input type="text" id="contactName" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ista-navy">
+                        </div>
+                        <div>
+                            <label for="contactInfo" data-i18n="form_info" class="block text-xs font-bold text-slate-700 mb-1.5">Email / Nomor WhatsApp</label>
+                            <input type="text" id="contactInfo" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ista-navy">
+                        </div>
+                        <div>
+                            <label for="contactTopic" data-i18n="form_topic" class="block text-xs font-bold text-slate-700 mb-1.5">Topik Pertanyaan</label>
+                            <select id="contactTopic" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ista-navy">
+                                <option value="Informasi PMB" data-i18n="topic_pmb">Informasi PMB</option>
+                                <option value="Akademik" data-i18n="topic_academic">Akademik</option>
+                                <option value="Kerja Sama" data-i18n="topic_partner">Kerja Sama</option>
+                                <option value="Lab Virtual" data-i18n="topic_lab">Lab Virtual</option>
+                                <option value="Lainnya" data-i18n="topic_other">Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="contactMessage" data-i18n="form_msg" class="block text-xs font-bold text-slate-700 mb-1.5">Pesan</label>
+                            <textarea id="contactMessage" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-ista-navy resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-ista-navy hover:bg-ista-navyLight text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4 text-ista-gold"></i>
+                            <span data-i18n="form_submit">Kirim Pesan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== 9. FOOTER ======================== -->
+    <footer class="bg-ista-navy text-slate-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="relative w-10 h-10 rounded-xl bg-ista-gold text-ista-navy flex items-center justify-center font-bold overflow-hidden shrink-0">
+                            <img
+                                src="assets/logo-ista.jpec"
+                                alt="Logo ISTA"
+                                data-fallbacks="assets/logo-ista.jpg,assets/logo-ista.jpeg,assets/logo-ista.png"
+                                onerror="handleAssetFallback(this)"
+                                class="w-full h-full object-contain p-0.5 bg-white"
+                            >
+                            <span data-fallback-initials class="hidden text-[10px] font-extrabold text-ista-navy">ISTA</span>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-lg text-white leading-none">FTIKV <span class="text-ista-gold">ISTA</span></div>
+                            <div data-i18n="footer_inst" class="text-xs text-slate-400 mt-0.5">Institut Sains dan Teknologi Al-Kamal</div>
+                        </div>
+                    </div>
+                    <p data-cms="address" class="text-sm text-slate-400 leading-relaxed">
+                        Jl. Raya Al-Kamal No. 2, Kedoya Selatan, Kebon Jeruk, Jakarta Barat 11520
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5">
+                    <h4 data-i18n="footer_labs" class="text-sm font-bold text-white uppercase tracking-wider">Lab Virtual</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#lab-virtual" data-i18n="footer_lab_prog" class="hover:text-ista-gold transition-colors">Lab Pemrograman</a></li>
+                        <li><a href="#lab-virtual" data-i18n="footer_lab_net" class="hover:text-ista-gold transition-colors">Lab Jaringan</a></li>
+                        <li><a href="#lab-virtual" data-i18n="footer_lab_media" class="hover:text-ista-gold transition-colors">Lab Multimedia & Fotografi</a></li>
+                        <li><a href="#lab-virtual" data-i18n="footer_lab_data" class="hover:text-ista-gold transition-colors">Lab Data & Analitika</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-2.5">
+                    <h4 data-i18n="footer_contact" class="text-sm font-bold text-white uppercase tracking-wider">Kontak Kami</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-ista-gold shrink-0"></i>
+                            <a href="tel:+6281519045918" data-cms="phone" class="hover:text-ista-gold transition-colors">WA 0815-1904-5918</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-ista-gold shrink-0"></i>
+                            <span data-cms="email">ftikv@ista.ac.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex items-center justify-center gap-2 text-xs text-slate-400">
+                <span>© 2026 Purwanto. All Rights Reserved. | Version 1.0</span>
+                <button type="button" id="footerAdminTrigger" aria-label="Admin Login" title="Admin" class="inline-flex items-center justify-center p-1.5 rounded-md text-slate-500 hover:text-ista-gold hover:bg-white/5 transition-colors">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== MODAL: DETAIL PROGRAM STUDI ======================== -->
+    <div id="prodiModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ista-navy/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in flex flex-col max-h-[90vh]">
+            <div class="bg-ista-navy px-6 py-4 flex items-center justify-between shrink-0">
+                <h3 id="prodiModalTitle" class="text-lg font-bold text-white"></h3>
+                <button type="button" data-close-modal="prodiModal" class="text-slate-300 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="prodiModalBody" class="p-6 space-y-5 overflow-y-auto"></div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+                <button type="button" data-close-modal="prodiModal" class="px-5 py-2 rounded-xl bg-ista-navy text-white text-sm font-semibold hover:bg-ista-navyLight transition-colors" data-i18n="btn_close">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== MODAL: DETAIL LAB VIRTUAL ======================== -->
+    <div id="labModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ista-navy/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in flex flex-col max-h-[90vh]">
+            <div class="bg-ista-navy px-6 py-4 flex items-center justify-between shrink-0">
+                <h3 id="labModalTitle" class="text-lg font-bold text-white"></h3>
+                <button type="button" data-close-modal="labModal" class="text-slate-300 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="labModalBody" class="p-6 space-y-5 overflow-y-auto"></div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button type="button" id="labPortalBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ista-gold hover:bg-ista-goldDark text-ista-navy text-xs sm:text-sm font-bold transition-colors shadow-sm">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    <span data-i18n="btn_lab_portal">Akses Portal Praktikum</span>
+                </button>
+                <button type="button" data-close-modal="labModal" class="px-5 py-2 rounded-xl bg-ista-navy text-white text-sm font-semibold hover:bg-ista-navyLight transition-colors" data-i18n="btn_close">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== MODAL: BACA BERITA ======================== -->
+    <div id="newsDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ista-navy/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in">
+            <div class="bg-ista-navy px-6 py-4 flex items-center justify-between">
+                <span id="newsDetailCategory" class="px-2.5 py-0.5 rounded-full bg-ista-gold text-ista-navy text-xs font-bold uppercase"></span>
+                <button type="button" data-close-modal="newsDetailModal" class="text-slate-300 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4 max-h-[75vh] overflow-y-auto">
+                <h3 id="newsDetailTitle" class="text-2xl font-extrabold text-ista-navy leading-tight"></h3>
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <i data-lucide="calendar" class="w-4 h-4 text-ista-gold"></i>
+                    <span id="newsDetailDate"></span>
+                </div>
+                <div class="h-px bg-slate-200"></div>
+                <p id="newsDetailContent" class="text-slate-700 leading-relaxed whitespace-pre-line text-sm sm:text-base"></p>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" data-close-modal="newsDetailModal" class="px-5 py-2 rounded-xl bg-ista-navy text-white text-sm font-semibold hover:bg-ista-navyLight" data-i18n="btn_close">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== 10. MODAL: ADMIN LOGIN & PANEL ======================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ista-navy/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden fade-in flex flex-col max-h-[90vh]">
+            <div class="bg-ista-navy px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2 text-white font-bold">
+                    <i data-lucide="shield" class="w-5 h-5 text-ista-gold"></i>
+                    <span id="adminModalTitle">Login Admin FTIKV</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="adminLogoutBtn" class="hidden px-3 py-1 rounded-lg bg-red-500/20 text-red-200 hover:bg-red-500/30 text-xs font-semibold" data-i18n="admin_logout">Logout</button>
+                    <button type="button" data-close-modal="adminModal" class="text-slate-300 hover:text-white p-1">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Login -->
+            <form id="adminLoginForm" class="p-6 sm:p-8 space-y-4 max-w-md mx-auto w-full">
+                <p data-i18n="admin_login_desc" class="text-xs text-slate-500">Masuk menggunakan akun administrator untuk mengelola berita dan konten halaman FTIKV - ISTA.</p>
+                <div id="adminLoginError" data-i18n="admin_login_error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-medium">
+                    Username atau password tidak sesuai.
+                </div>
+                <div>
+                    <label for="adminUserInput" data-i18n="admin_user_label" class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+                    <input type="text" id="adminUserInput" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ista-navy">
+                </div>
+                <div>
+                    <label for="adminPassInput" data-i18n="admin_pass_label" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="adminPassInput" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ista-navy">
+                </div>
+                <button type="submit" data-i18n="admin_login_btn" class="w-full py-2.5 rounded-xl bg-ista-navy hover:bg-ista-navyLight text-white font-bold text-sm transition-colors shadow">
+                    Masuk
+                </button>
+            </form>
+
+            <!-- Dashboard Admin (2 Tabs) -->
+            <div id="adminDashboard" class="hidden flex flex-col flex-1 overflow-hidden">
+                <div class="flex border-b border-slate-200 bg-slate-50 shrink-0">
+                    <button type="button" data-admin-tab="news" id="adminTabBtn-news" class="flex-1 px-4 py-3 text-xs sm:text-sm font-bold text-ista-navy border-b-2 border-ista-gold bg-white flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="newspaper" class="w-4 h-4"></i> <span data-i18n="admin_tab_news">Kelola Berita</span>
+                    </button>
+                    <button type="button" data-admin-tab="cms" id="adminTabBtn-cms" class="flex-1 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i> <span data-i18n="admin_tab_cms">Edit Konten Halaman (CMS)</span>
+                    </button>
+                </div>
+
+                <div class="p-6 overflow-y-auto space-y-6">
+                    <!-- Tab 1: Kelola Berita -->
+                    <div id="adminTabPanel-news" class="space-y-6">
+                        <form id="newsForm" class="p-5 rounded-xl bg-ista-slate border border-slate-200 space-y-4">
+                            <h4 id="newsFormTitle" class="font-bold text-ista-navy text-sm flex items-center gap-1.5">
+                                <i data-lucide="plus-circle" class="w-4 h-4 text-ista-gold"></i> <span data-i18n="admin_add_news">Tambah Berita Baru</span>
+                            </h4>
+                            <input type="hidden" id="newsEditId">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label data-i18n="admin_news_title_id" class="block text-xs font-bold text-slate-700 mb-1">Judul Berita (ID)</label>
+                                    <input type="text" id="newsTitleInput" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label data-i18n="admin_news_title_en" class="block text-xs font-bold text-slate-700 mb-1">News Title (EN, opsional)</label>
+                                    <input type="text" id="newsTitleEnInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label data-i18n="admin_news_cat" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                                    <select id="newsCategoryInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                        <option value="Pengumuman">Pengumuman</option>
+                                        <option value="Akademik">Akademik</option>
+                                        <option value="Riset & PkM">Riset & PkM</option>
+                                        <option value="Fasilitas">Fasilitas</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label data-i18n="admin_news_date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+                                    <input type="text" id="newsDateInput" required placeholder="21 Des 2026" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label data-i18n="admin_news_excerpt_id" class="block text-xs font-bold text-slate-700 mb-1">Ringkasan (ID)</label>
+                                    <input type="text" id="newsExcerptInput" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label data-i18n="admin_news_excerpt_en" class="block text-xs font-bold text-slate-700 mb-1">Summary (EN, opsional)</label>
+                                    <input type="text" id="newsExcerptEnInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label data-i18n="admin_news_content_en" class="block text-xs font-bold text-slate-700 mb-1">Full Article (EN, opsional)</label>
+                                    <input type="text" id="newsContentEnInput" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                            </div>
+                            <div>
+                                <label data-i18n="admin_news_content_id" class="block text-xs font-bold text-slate-700 mb-1">Isi Berita Lengkap (ID)</label>
+                                <textarea id="newsContentInput" rows="3" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></textarea>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="submit" data-i18n="admin_save_news" class="px-4 py-2 rounded-lg bg-ista-navy text-white text-xs font-bold">Simpan Berita</button>
+                                <button type="button" id="newsResetBtn" data-i18n="admin_reset" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-600 text-xs font-semibold">Reset</button>
+                            </div>
+                        </form>
+                        <div>
+                            <h4 data-i18n="admin_news_list" class="font-bold text-ista-navy text-sm mb-3">Daftar Berita Terdaftar</h4>
+                            <div id="adminNewsList" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: CMS -->
+                    <div id="adminTabPanel-cms" class="hidden space-y-4">
+                        <form id="cmsForm" class="p-5 rounded-xl bg-ista-slate border border-slate-200 space-y-4">
+                            <h4 data-i18n="admin_cms_heading" class="font-bold text-ista-navy text-sm flex items-center gap-1.5">
+                                <i data-lucide="file-edit" class="w-4 h-4 text-ista-gold"></i> Edit Konten Utama Website
+                            </h4>
+                            <div>
+                                <label data-i18n="admin_cms_hero_title" class="block text-xs font-bold text-slate-700 mb-1">Judul Hero</label>
+                                <input type="text" id="cmsHeroTitle" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                            </div>
+                            <div>
+                                <label data-i18n="admin_cms_hero_sub" class="block text-xs font-bold text-slate-700 mb-1">Subjudul Hero</label>
+                                <textarea id="cmsHeroSubtitle" rows="2" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></textarea>
+                            </div>
+                            <div>
+                                <label data-i18n="admin_cms_visi" class="block text-xs font-bold text-slate-700 mb-1">Visi FTIKV</label>
+                                <textarea id="cmsVisi" rows="3" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label data-i18n="contact_addr_label" class="block text-xs font-bold text-slate-700 mb-1">Alamat Kampus</label>
+                                    <input type="text" id="cmsAddress" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                                <div>
+                                    <label data-i18n="contact_email_label" class="block text-xs font-bold text-slate-700 mb-1">Email Resmi</label>
+                                    <input type="email" id="cmsEmail" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label data-i18n="contact_phone_label" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp</label>
+                                    <input type="text" id="cmsPhone" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="WA 0815-1904-5918">
+                                </div>
+                                <div>
+                                    <label data-i18n="admin_cms_hours_wd" class="block text-xs font-bold text-slate-700 mb-1">Jam Layanan (Senin–Jumat)</label>
+                                    <input type="text" id="cmsHoursWeekday" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                                </div>
+                            </div>
+                            <div>
+                                <label data-i18n="admin_cms_hours_sat" class="block text-xs font-bold text-slate-700 mb-1">Jam Layanan (Sabtu)</label>
+                                <input type="text" id="cmsHoursSaturday" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                            </div>
+                            <div>
+                                <label data-i18n="admin_cms_new_pass" class="block text-xs font-bold text-slate-700 mb-1">Password Admin Baru (opsional)</label>
+                                <input type="password" id="cmsNewPassword" placeholder="Kosongkan jika tidak ingin mengganti" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 pt-2">
+                                <button type="submit" data-i18n="admin_save_cms" class="px-4 py-2 rounded-lg bg-ista-navy hover:bg-ista-navyLight text-white text-xs font-bold">Simpan Perubahan</button>
+                                <button type="button" id="cmsResetBtn" data-i18n="admin_reset_default" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-semibold">Reset ke Default</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== TOAST NOTIFICATION ======================== -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-ista-navy text-white text-sm font-semibold shadow-2xl border border-ista-gold/40 flex items-center gap-2.5 fade-in">
+        <i data-lucide="info" class="w-4 h-4 text-ista-gold shrink-0"></i>
+        <span id="toastText"></span>
+    </div>
+
+    <!-- ======================== JAVASCRIPT ======================== -->
+    <script>
+        (function () {
+            const STORAGE_KEY = 'ftikv_ista_state_v1';
+
+            const DEFAULT_STATE = {
+                auth: {
+                    user: 'admin',
+                    pass: 'ftikv2026'
+                },
+                cms: {
+                    heroTitle: 'Fakultas Teknologi Informasi dan Komunikasi Visual',
+                    heroTitleEn: 'Faculty of Information Technology and Visual Communication',
+                    heroSubtitle: 'Institut Sains dan Teknologi Al-Kamal Jakarta — Unggul, Inovatif, dan Berjiwa Kewirausahaan Berlandaskan Iman dan Taqwa (IMTAQ).',
+                    heroSubtitleEn: 'Al-Kamal Institute of Science and Technology Jakarta — Excellent, Innovative, and Entrepreneurial Grounded in Faith and Piety (IMTAQ).',
+                    visi: 'Menjadi Fakultas yang Unggul, Inovatif, dan Berjiwa Kewirausahaan yang Berlandaskan Iman dan Taqwa (IMTAQ) dalam Bidang Teknologi Informasi dan Komunikasi Visual di Tingkat Nasional pada Tahun 2040.',
+                    visiEn: 'To become an Excellent, Innovative, and Entrepreneurial Faculty grounded in Faith and Piety (IMTAQ) in Information Technology and Visual Communication at the National Level by 2040.',
+                    address: 'Jl. Raya Al-Kamal No. 2, Kedoya Selatan, Kebon Jeruk, Jakarta Barat 11520',
+                    phone: 'WA 0815-1904-5918',
+                    email: 'ftikv@ista.ac.id',
+                    hoursWeekday: 'Senin–Jumat: 08.00–16.00 WIB',
+                    hoursWeekdayEn: 'Mon–Fri: 08.00–16.00 WIB',
+                    hoursSaturday: 'Sabtu: 08.00–12.00 WIB',
+                    hoursSaturdayEn: 'Sat: 08.00–12.00 WIB'
+                },
+                news: [
+                    {
+                        id: 'n-1',
+                        title: 'Pemutakhiran VMTS 2040 FTIKV & Program Studi',
+                        title_en: 'FTIKV & Study Programs VMTS 2040 Alignment',
+                        category: 'Pengumuman',
+                        category_en: 'Announcement',
+                        date: '29 Mei 2026',
+                        excerpt: 'Penyelarasan kurikulum OBE, riset terapan, dan tata kelola PPEPP pada Prodi IF, SI, dan DKV menuju 2040.',
+                        excerpt_en: 'Aligning OBE curriculum, applied research, and PPEPP governance across IF, SI, and DKV toward 2040.',
+                        content: 'Fakultas Teknologi Informasi dan Komunikasi Visual (FTIKV) Institut Sains dan Teknologi Al-Kamal melaksanakan pemutakhiran Visi, Misi, Tujuan, dan Sasaran Strategis (VMTS 2040) menuju capaian nasional tahun 2040 bersama seluruh pimpinan program studi dan LPM.',
+                        content_en: 'The Faculty of Information Technology and Visual Communication (FTIKV) at Al-Kamal Institute of Science and Technology has aligned its Vision, Mission, Objectives, and Strategic Targets (VMTS 2040) toward national excellence in 2040 together with all study program chairs and LPM.'
+                    },
+                    {
+                        id: 'n-2',
+                        title: 'Aktivasi 5 Laboratorium Virtual untuk Praktikum Mahasiswa',
+                        title_en: 'Activation of 5 Virtual Laboratories for Student Practicum',
+                        category: 'Fasilitas',
+                        category_en: 'Facilities',
+                        date: '14 Sep 2026',
+                        excerpt: 'Lab Pemrograman, Jaringan, Multimedia, Fotografi, dan Data & Analitika siap mendukung pembelajaran hibrida.',
+                        excerpt_en: 'Programming, Networking, Multimedia, Photography, and Data & Analytics Labs are ready for hybrid learning.',
+                        content: 'Untuk meningkatkan kualitas praktikum mahasiswa Teknik Informatika, Sistem Informasi, dan Desain Komunikasi Visual, FTIKV mengaktifkan lima fasilitas laboratorium virtual dan studio terintegrasi dengan jadwal layanan penuh.',
+                        content_en: 'To enhance practicum quality for Informatics Engineering, Information Systems, and Visual Communication Design students, FTIKV has activated five integrated virtual labs and studios with full service schedules.'
+                    },
+                    {
+                        id: 'n-3',
+                        title: 'Hilirisasi Riset, HaKI & Branding Digital bagi UMKM Mitra',
+                        title_en: 'Research Commercialization, IP & Digital Branding for Partner MSMEs',
+                        category: 'Riset & PkM',
+                        category_en: 'Research & Service',
+                        date: '05 Des 2026',
+                        excerpt: 'Kolaborasi dosen dan mahasiswa IF, SI, dan DKV dalam penerapan sistem cerdas, sistem informasi, dan desain branding.',
+                        excerpt_en: 'Collaboration between IF, SI, and DKV faculty and students on intelligent systems, information systems, and branding.',
+                        content: 'Sebagai wujud pelaksanaan tridharma perguruan tinggi, tim dosen dan mahasiswa FTIKV meluncurkan program hilirisasi karya riset dan pengabdian masyarakat berupa aplikasi sistem informasi, infrastruktur jaringan, serta identitas visual berbasis kearifan lokal.',
+                        content_en: 'As part of higher education tridharma, FTIKV faculty and students launched commercialization and community service initiatives covering information systems, network infrastructure, and local-wisdom visual identities.'
+                    }
+                ]
+            };
+
+            const I18N = {
+                id: {
+                    html_lang: 'id',
+                    brand_sub: 'Fakultas Teknologi Informasi & Komunikasi Visual',
+                    nav_home: 'Beranda',
+                    nav_profile: 'Profil',
+                    nav_vmts_full: 'VMTS 2040',
+                    nav_leadership_full: 'Pimpinan FTIKV & Program Studi',
+                    nav_prodi: 'Program Studi',
+                    nav_lab: 'Lab Virtual',
+                    nav_news: 'Berita',
+                    nav_contact: 'Kontak',
+                    hero_badge: 'FTIKV - ISTA • Menuju Capaian Nasional Tahun 2040',
+                    hero_cta_prodi: 'Jelajahi Program Studi',
+                    hero_cta_lab: 'Akses Lab Virtual',
+                    stat_target: 'Target Nasional',
+                    stat_prodi: 'IF, SI & DKV',
+                    stat_obe: 'Berbasis IMTAQ',
+                    slider_title: 'Sorotan Berita',
+                    vmts_heading: 'Profil & VMTS 2040',
+                    vmts_subheading: 'Visi, 4 Misi, 4 Tujuan, 4 Sasaran Strategis, dan Kompetensi Utama Menuju Capaian Nasional Tahun 2040.',
+                    tab_visi: 'Visi',
+                    tab_misi: 'Misi',
+                    tab_tujuan: 'Tujuan',
+                    tab_sasaran: 'Sasaran Strategis',
+                    tab_kompetensi: 'Kompetensi Utama',
+                    prodi_heading: 'Program Studi Sarjana (S1)',
+                    prodi_subheading: 'Visi, Misi, Tujuan, Sasaran Strategis, Kompetensi Lulusan, dan Mata Kuliah Inti.',
+                    matrix_badge: 'Keselarasan Vertikal & Horizontal',
+                    matrix_heading: 'Matriks Keselarasan Vertikal VMTS (FTIKV – IF – SI – DKV)',
+                    lab_badge: 'Ekosistem Praktikum Digital',
+                    lab_heading: 'Lab Virtual & Fasilitas Praktikum',
+                    lab_subheading: 'Fasilitas laboratorium modern terintegrasi untuk mendukung praktikum, riset terapan, dan pengembangan karya mahasiswa FTIKV.',
+                    leadership_heading: 'Pimpinan FTIKV dan Program Studi',
+                    leadership_subheading: 'Struktur pimpinan Fakultas Teknologi Informasi dan Komunikasi Visual serta Program Studi (IF, SI, dan DKV).',
+                    news_badge: 'Informasi Terkini',
+                    news_heading: 'Berita & Agenda',
+                    btn_manage_news: 'Kelola Berita (Admin)',
+                    contact_badge: 'Layanan Informasi',
+                    contact_heading: 'Kontak, Alamat & Lokasi Kampus',
+                    contact_subheading: 'Hubungi FTIKV - ISTA untuk informasi akademik, PMB, kerja sama, maupun fasilitas laboratorium.',
+                    contact_addr_label: 'Alamat Kampus',
+                    contact_phone_label: 'WhatsApp',
+                    contact_email_label: 'Email Resmi',
+                    contact_hours_label: 'Jam Layanan Akademik',
+                    btn_open_maps: 'Buka di Google Maps',
+                    form_title: 'Pesan Cepat',
+                    form_subtitle: 'Kirimkan pertanyaan atau pesan Anda langsung kepada tim layanan FTIKV - ISTA.',
+                    form_name: 'Nama Lengkap',
+                    form_info: 'Email / Nomor WhatsApp',
+                    form_topic: 'Topik Pertanyaan',
+                    form_msg: 'Pesan',
+                    form_submit: 'Kirim Pesan',
+                    topic_pmb: 'Informasi PMB',
+                    topic_academic: 'Akademik',
+                    topic_partner: 'Kerja Sama',
+                    topic_lab: 'Lab Virtual',
+                    topic_other: 'Lainnya',
+                    footer_inst: 'Institut Sains dan Teknologi Al-Kamal',
+                    footer_labs: 'Lab Virtual',
+                    footer_lab_prog: 'Lab Pemrograman',
+                    footer_lab_net: 'Lab Jaringan',
+                    footer_lab_media: 'Lab Multimedia & Fotografi',
+                    footer_lab_data: 'Lab Data & Analitika',
+                    footer_contact: 'Kontak Kami',
+                    btn_close: 'Tutup',
+                    btn_lab_portal: 'Akses Portal Praktikum',
+                    read_more: 'Baca Selengkapnya',
+                    chair_label: 'Ketua Program Studi',
+                    detail_lab: 'Akses Detail Lab',
+                    admin_tab_news: 'Kelola Berita',
+                    admin_tab_cms: 'Edit Konten Halaman (CMS)',
+                    admin_logout: 'Logout',
+                    admin_login_desc: 'Masuk menggunakan akun administrator untuk mengelola berita dan konten halaman FTIKV - ISTA.',
+                    admin_login_error: 'Username atau password tidak sesuai.',
+                    admin_user_label: 'Username',
+                    admin_pass_label: 'Password',
+                    admin_login_btn: 'Masuk',
+                    admin_add_news: 'Tambah Berita Baru',
+                    admin_edit_news: 'Edit Berita',
+                    admin_news_title_id: 'Judul Berita (ID)',
+                    admin_news_title_en: 'News Title (EN, opsional)',
+                    admin_news_cat: 'Kategori',
+                    admin_news_date: 'Tanggal',
+                    admin_news_excerpt_id: 'Ringkasan (ID)',
+                    admin_news_excerpt_en: 'Summary (EN, opsional)',
+                    admin_news_content_en: 'Full Article (EN, opsional)',
+                    admin_news_content_id: 'Isi Berita Lengkap (ID)',
+                    admin_save_news: 'Simpan Berita',
+                    admin_reset: 'Reset',
+                    admin_news_list: 'Daftar Berita Terdaftar',
+                    admin_cms_heading: 'Edit Konten Utama Website',
+                    admin_cms_hero_title: 'Judul Hero',
+                    admin_cms_hero_sub: 'Subjudul Hero',
+                    admin_cms_visi: 'Visi FTIKV',
+                    admin_cms_hours_wd: 'Jam Layanan (Senin–Jumat)',
+                    admin_cms_hours_sat: 'Jam Layanan (Sabtu)',
+                    admin_cms_new_pass: 'Password Admin Baru (opsional)',
+                    admin_save_cms: 'Simpan Perubahan',
+                    admin_reset_default: 'Reset ke Default',
+                    modal_vision: 'Visi (2040)',
+                    modal_mission: 'Misi',
+                    modal_objectives: 'Tujuan',
+                    modal_targets: 'Sasaran Strategis',
+                    modal_competencies: 'Kompetensi Lulusan',
+                    modal_courses: 'Mata Kuliah Inti',
+                    lab_modules: 'Modul & Praktikum',
+                    lab_tools: 'Software & Perangkat Utama',
+                    toast_portal: 'Membuka Portal Praktikum Virtual FTIKV...',
+                    toast_contact: 'Terima kasih, {name}. Pesan mengenai "{topic}" telah terkirim.',
+                    toast_login_ok: 'Login admin berhasil.',
+                    toast_logout_ok: 'Anda telah keluar dari mode admin.',
+                    toast_news_saved: 'Berita baru berhasil ditambahkan.',
+                    toast_news_updated: 'Berita berhasil diperbarui.',
+                    toast_news_deleted: 'Berita berhasil dihapus.',
+                    toast_cms_saved: 'Konten halaman berhasil disimpan.',
+                    toast_cms_reset: 'Konten CMS dikembalikan ke default.'
+                },
+                en: {
+                    html_lang: 'en',
+                    brand_sub: 'Faculty of Information Technology & Visual Communication',
+                    nav_home: 'Home',
+                    nav_profile: 'Profile',
+                    nav_vmts_full: 'VMTS 2040',
+                    nav_leadership_full: 'FTIKV & Study Program Leadership',
+                    nav_prodi: 'Study Programs',
+                    nav_lab: 'Virtual Labs',
+                    nav_news: 'News',
+                    nav_contact: 'Contact',
+                    hero_badge: 'FTIKV - ISTA • Towards National Excellence 2040',
+                    hero_cta_prodi: 'Explore Study Programs',
+                    hero_cta_lab: 'Access Virtual Labs',
+                    stat_target: 'National Target',
+                    stat_prodi: 'IF, SI & DKV',
+                    stat_obe: 'IMTAQ-Based',
+                    slider_title: 'News Highlights',
+                    vmts_heading: 'Profile & VMTS 2040',
+                    vmts_subheading: 'Vision, 4 Missions, 4 Objectives, 4 Strategic Targets, and Core Competencies Towards National Excellence in 2040.',
+                    tab_visi: 'Vision',
+                    tab_misi: 'Mission',
+                    tab_tujuan: 'Objectives',
+                    tab_sasaran: 'Strategic Targets',
+                    tab_kompetensi: 'Core Competencies',
+                    prodi_heading: 'Undergraduate Study Programs (S1)',
+                    prodi_subheading: 'Vision, Mission, Objectives, Strategic Targets, Graduate Competencies, and Core Courses.',
+                    matrix_badge: 'Vertical & Horizontal Alignment',
+                    matrix_heading: 'VMTS Vertical Alignment Matrix (FTIKV – IF – SI – DKV)',
+                    lab_badge: 'Digital Practicum Ecosystem',
+                    lab_heading: 'Virtual Labs & Practicum Facilities',
+                    lab_subheading: 'Integrated modern laboratory facilities supporting practicum, applied research, and student innovation at FTIKV.',
+                    leadership_heading: 'FTIKV & Study Program Leadership',
+                    leadership_subheading: 'Leadership structure of the Faculty of Information Technology and Visual Communication and its Study Programs (IF, SI, and DKV).',
+                    news_badge: 'Latest Updates',
+                    news_heading: 'News & Events',
+                    btn_manage_news: 'Manage News (Admin)',
+                    contact_badge: 'Information Desk',
+                    contact_heading: 'Contact, Address & Campus Location',
+                    contact_subheading: 'Contact FTIKV - ISTA for academic inquiries, admissions, partnerships, or laboratory facilities.',
+                    contact_addr_label: 'Campus Address',
+                    contact_phone_label: 'WhatsApp',
+                    contact_email_label: 'Official Email',
+                    contact_hours_label: 'Academic Service Hours',
+                    btn_open_maps: 'Open in Google Maps',
+                    form_title: 'Quick Message',
+                    form_subtitle: 'Send your questions or messages directly to the FTIKV - ISTA service team.',
+                    form_name: 'Full Name',
+                    form_info: 'Email / WhatsApp Number',
+                    form_topic: 'Inquiry Topic',
+                    form_msg: 'Message',
+                    form_submit: 'Send Message',
+                    topic_pmb: 'Admissions (PMB)',
+                    topic_academic: 'Academics',
+                    topic_partner: 'Partnerships',
+                    topic_lab: 'Virtual Labs',
+                    topic_other: 'Other',
+                    footer_inst: 'Al-Kamal Institute of Science and Technology',
+                    footer_labs: 'Virtual Labs',
+                    footer_lab_prog: 'Programming Lab',
+                    footer_lab_net: 'Networking Lab',
+                    footer_lab_media: 'Multimedia & Photography Lab',
+                    footer_lab_data: 'Data & Analytics Lab',
+                    footer_contact: 'Contact Us',
+                    btn_close: 'Close',
+                    btn_lab_portal: 'Access Practicum Portal',
+                    read_more: 'Read More',
+                    chair_label: 'Study Program Chair',
+                    detail_lab: 'View Lab Details',
+                    admin_tab_news: 'Manage News',
+                    admin_tab_cms: 'Edit Page Content (CMS)',
+                    admin_logout: 'Logout',
+                    admin_login_desc: 'Sign in with an administrator account to manage news and FTIKV - ISTA page content.',
+                    admin_login_error: 'Invalid username or password.',
+                    admin_user_label: 'Username',
+                    admin_pass_label: 'Password',
+                    admin_login_btn: 'Sign In',
+                    admin_add_news: 'Add New Article',
+                    admin_edit_news: 'Edit Article',
+                    admin_news_title_id: 'Article Title (ID)',
+                    admin_news_title_en: 'News Title (EN, optional)',
+                    admin_news_cat: 'Category',
+                    admin_news_date: 'Date',
+                    admin_news_excerpt_id: 'Summary (ID)',
+                    admin_news_excerpt_en: 'Summary (EN, optional)',
+                    admin_news_content_en: 'Full Article (EN, optional)',
+                    admin_news_content_id: 'Full Article (ID)',
+                    admin_save_news: 'Save Article',
+                    admin_reset: 'Reset',
+                    admin_news_list: 'Published Articles',
+                    admin_cms_heading: 'Edit Main Website Content',
+                    admin_cms_hero_title: 'Hero Title',
+                    admin_cms_hero_sub: 'Hero Subtitle',
+                    admin_cms_visi: 'FTIKV Vision',
+                    admin_cms_hours_wd: 'Service Hours (Mon–Fri)',
+                    admin_cms_hours_sat: 'Service Hours (Saturday)',
+                    admin_cms_new_pass: 'New Admin Password (optional)',
+                    admin_save_cms: 'Save Changes',
+                    admin_reset_default: 'Reset to Default',
+                    modal_vision: 'Vision (2040)',
+                    modal_mission: 'Mission',
+                    modal_objectives: 'Objectives',
+                    modal_targets: 'Strategic Targets',
+                    modal_competencies: 'Graduate Competencies',
+                    modal_courses: 'Core Courses',
+                    lab_modules: 'Modules & Practicum',
+                    lab_tools: 'Software & Key Hardware',
+                    toast_portal: 'Opening FTIKV Virtual Practicum Portal...',
+                    toast_contact: 'Thank you, {name}. Your message regarding "{topic}" has been sent.',
+                    toast_login_ok: 'Admin sign-in successful.',
+                    toast_logout_ok: 'You have signed out of admin mode.',
+                    toast_news_saved: 'New article added.',
+                    toast_news_updated: 'Article updated.',
+                    toast_news_deleted: 'Article deleted.',
+                    toast_cms_saved: 'Page content saved.',
+                    toast_cms_reset: 'CMS content restored to default.'
+                }
+            };
+
+            const VMTS_CONTENT = {
+                id: {
+                    misi: [
+                        'Menyelenggarakan pendidikan tinggi di bidang Teknologi Informasi dan Komunikasi Visual yang berkualitas, adaptif terhadap perkembangan teknologi digital dan industri kreatif, serta berlandaskan nilai-nilai IMTAQ dan jiwa kewirausahaan.',
+                        'Melaksanakan penelitian inovatif dan terapan di bidang Teknologi Informasi dan Komunikasi Visual yang berkontribusi pada pengembangan ilmu pengetahuan, teknologi, serta solusi bagi kebutuhan industri dan masyarakat.',
+                        'Melaksanakan pengabdian kepada masyarakat yang solutif dan berkelanjutan melalui penerapan teknologi informasi, desain komunikasi visual, dan pemberdayaan kewirausahaan masyarakat.',
+                        'Mengembangkan tata kelola fakultas yang transparan, akuntabel, dan berorientasi pada penjaminan mutu berkelanjutan dan kemandirian kelembagaan.'
+                    ],
+                    tujuan: [
+                        'Menghasilkan lulusan di bidang Teknik Informatika, Sistem Informasi, dan Desain Komunikasi Visual yang kompeten, inovatif, berkarakter IMTAQ, memiliki jiwa technopreneurship, serta berdaya saing di tingkat nasional.',
+                        'Meningkatkan kuantitas dan kualitas karya penelitian, publikasi ilmiah bereputasi, serta perolehan Kekayaan Intelektual (HaKI/Paten) dosen dan mahasiswa.',
+                        'Mewujudkan program pengabdian kepada masyarakat berbasis hilirisasi teknologi informasi dan komunikasi visual yang berdampak nyata terhadap kemandirian mitra dan UMKM.',
+                        'Terwujudnya sistem tata pamong dan tata kelola fakultas yang transparan, akuntabel, berbasis penjaminan mutu berkelanjutan (SPMI/PPEPP), serta mendukung kemandirian kelembagaan.'
+                    ],
+                    sasaran: [
+                        { tag: 'Misi 1', title: 'Mutu Pendidikan & Lulusan Berdaya Saing', desc: 'Meningkatnya relevansi kurikulum OBE pada IF, SI, dan DKV yang terintegrasi nilai IMTAQ dan kewirausahaan digital.' },
+                        { tag: 'Misi 2', title: 'Produktivitas & Hilirisasi Penelitian', desc: 'Meningkatnya penelitian dosen-mahasiswa yang menghasilkan publikasi bereputasi serta HaKI/Paten.' },
+                        { tag: 'Misi 3', title: 'Dampak Pengabdian Masyarakat', desc: 'Terlaksananya pengabdian berkelanjutan dan tepat guna bagi masyarakat dan pelaku UMKM.' },
+                        { tag: 'Misi 4', title: 'Tata Kelola Unggul & Kemandirian', desc: 'Tata kelola transparan dan akuntabel melalui siklus PPEPP untuk peningkatan akreditasi dan kemandirian.' }
+                    ],
+                    kompetensi: [
+                        { icon: 'cpu', title: 'Rekayasa TI & Komunikasi Visual', desc: 'Penguasaan rekayasa teknologi informasi, pengembangan sistem, jaringan cerdas, dan desain komunikasi visual berbasis ICT.' },
+                        { icon: 'lightbulb', title: 'Inovasi Digital Berbasis Riset', desc: 'Kemampuan menghasilkan riset terapan, publikasi ilmiah, dan Kekayaan Intelektual (HaKI/Paten).' },
+                        { icon: 'rocket', title: 'Literasi Kewirausahaan', desc: 'Berjiwa technopreneurship dan creativepreneurship dalam membangun usaha digital dan industri kreatif.' },
+                        { icon: 'shield-check', title: 'Etika Profesi & IMTAQ', desc: 'Berbudi pekerti luhur, menjunjung etika profesi, dan berlandaskan nilai-nilai IMTAQ.' }
+                    ]
+                },
+                en: {
+                    misi: [
+                        'Deliver quality higher education in Information Technology and Visual Communication, adaptive to digital technology and creative industries, grounded in IMTAQ values and entrepreneurship.',
+                        'Conduct innovative and applied research in Information Technology and Visual Communication contributing to science, technology, and solutions for industry and society.',
+                        'Carry out sustainable community service through information technology, visual communication design, and community entrepreneurship empowerment.',
+                        'Develop transparent, accountable faculty governance oriented toward continuous quality assurance and institutional self-reliance.'
+                    ],
+                    tujuan: [
+                        'Produce Informatics Engineering, Information Systems, and Visual Communication Design graduates who are competent, innovative, IMTAQ-grounded, technopreneurial, and nationally competitive.',
+                        'Increase research output, reputable publications, and Intellectual Property (IP/Patents) among faculty and students.',
+                        'Realize community service programs based on IT and visual communication commercialization that strengthen partners and MSMEs.',
+                        'Establish transparent, accountable governance grounded in continuous quality assurance (SPMI/PPEPP) and institutional independence.'
+                    ],
+                    sasaran: [
+                        { tag: 'Mission 1', title: 'Education Quality & Competitive Graduates', desc: 'Greater OBE curriculum relevance across IF, SI, and DKV integrated with IMTAQ and digital entrepreneurship.' },
+                        { tag: 'Mission 2', title: 'Research Productivity & Commercialization', desc: 'Higher faculty-student research output yielding reputable publications and IP/Patents.' },
+                        { tag: 'Mission 3', title: 'Community Service Impact', desc: 'Sustainable, fit-for-purpose outreach empowering communities and MSMEs.' },
+                        { tag: 'Mission 4', title: 'Governance Excellence & Autonomy', desc: 'Transparent, accountable PPEPP quality cycles supporting accreditation and institutional self-reliance.' }
+                    ],
+                    kompetensi: [
+                        { icon: 'cpu', title: 'IT & Visual Communication Engineering', desc: 'Mastery of IT engineering, systems development, intelligent networks, and ICT-based visual communication design.' },
+                        { icon: 'lightbulb', title: 'Research-Driven Digital Innovation', desc: 'Ability to produce applied research, scholarly publications, and Intellectual Property (IP/Patents).' },
+                        { icon: 'rocket', title: 'Entrepreneurial Literacy', desc: 'Technopreneurial and creativepreneurial mindset for building digital ventures and creative industries.' },
+                        { icon: 'shield-check', title: 'Professional Ethics & IMTAQ', desc: 'Noble character, professional ethics, and strong grounding in Faith and Piety (IMTAQ).' }
+                    ]
+                }
+            };
+
+            const PRODI_DATA = [
+                {
+                    id: 'if',
+                    nama: 'S1 Teknik Informatika (IF)',
+                    namaEn: 'B.Sc. in Informatics Engineering (IF)',
+                    badge: 'Jaringan & Sistem Cerdas',
+                    badgeEn: 'Networks & Intelligent Systems',
+                    kaprodi: 'Darmin, S.Kom., M.Kom.',
+                    icon: 'code-2',
+                    colorClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    visi: 'Menjadi program studi yang Unggul dan Berjiwa Kewirausahaan yang Berlandaskan Iman dan Taqwa (IMTAQ) dalam Bidang Jaringan dan Sistem Cerdas di Tingkat Nasional pada Tahun 2040.',
+                    visiEn: 'To become an Excellent and Entrepreneurial study program grounded in IMTAQ in Networks and Intelligent Systems at the National Level by 2040.',
+                    misi: [
+                        'Menyelenggarakan pendidikan tinggi di bidang Teknik Informatika dengan keunggulan pada bidang Jaringan dan Sistem Cerdas yang berkualitas, adaptif terhadap perkembangan teknologi digital, serta berlandaskan nilai-nilai IMTAQ dan jiwa kewirausahaan.',
+                        'Melaksanakan penelitian inovatif dan terapan di bidang Jaringan dan Sistem Cerdas yang berkontribusi pada pengembangan ilmu pengetahuan, teknologi, serta solusi bagi kebutuhan industri dan masyarakat.',
+                        'Melaksanakan pengabdian kepada masyarakat yang solutif dan berkelanjutan melalui penerapan teknologi jaringan komputer, kecerdasan buatan, dan pemberdayaan kewirausahaan masyarakat.',
+                        'Mengembangkan tata kelola program studi yang transparan, akuntabel, dan berorientasi pada penjaminan mutu berkelanjutan dan kemandirian kelembagaan.'
+                    ],
+                    misiEn: [
+                        'Deliver quality Informatics Engineering education focused on Networks and Intelligent Systems, adaptive to digital advances and grounded in IMTAQ and entrepreneurship.',
+                        'Conduct innovative applied research in Networks and Intelligent Systems advancing science, technology, and industry/community solutions.',
+                        'Execute sustainable community service through computer networks, artificial intelligence, and entrepreneurship empowerment.',
+                        'Develop transparent, accountable study program governance with continuous quality assurance and institutional autonomy.'
+                    ],
+                    tujuan: [
+                        'Menghasilkan lulusan Sarjana Teknik Informatika yang kompeten di bidang rekayasa jaringan dan sistem cerdas, inovatif, berkarakter IMTAQ, memiliki jiwa technopreneurship, serta berdaya saing di tingkat nasional.',
+                        'Meningkatkan kuantitas dan kualitas karya penelitian, publikasi ilmiah bereputasi, serta perolehan Kekayaan Intelektual (HaKI/Paten) dosen dan mahasiswa pada bidang jaringan dan sistem cerdas.',
+                        'Mewujudkan program pengabdian kepada masyarakat berbasis hilirisasi teknologi jaringan dan sistem cerdas yang berdampak nyata terhadap kemandirian mitra dan UMKM.',
+                        'Terwujudnya sistem tata pamong dan tata kelola program studi yang transparan, akuntabel, berbasis penjaminan mutu berkelanjutan (SPMI), serta mendukung kemandirian kelembagaan.'
+                    ],
+                    tujuanEn: [
+                        'Graduate IMTAQ-grounded, technopreneurial Informatics Engineers competent in networks and intelligent systems at the national level.',
+                        'Expand reputable publications and IP/Patents in networks and intelligent systems.',
+                        'Deliver impactful network and intelligent-system commercialization for partners and MSMEs.',
+                        'Maintain SPMI-based, transparent, accountable governance supporting institutional self-reliance.'
+                    ],
+                    sasaran: [
+                        'Kurikulum OBE konsentrasi Jaringan dan Sistem Cerdas terintegrasi IMTAQ dan technopreneurship.',
+                        'Peningkatan publikasi bereputasi serta HaKI/Paten dosen-mahasiswa di bidang jaringan dan sistem cerdas.',
+                        'Penerapan infrastruktur jaringan dan solusi sistem cerdas bagi masyarakat maupun pelaku UMKM.',
+                        'Penjaminan mutu berkelanjutan (PPEPP), peningkatan akreditasi, kemitraan industri, dan unit layanan TI.'
+                    ],
+                    sasaranEn: [
+                        'OBE curriculum in Networks & Intelligent Systems integrated with IMTAQ and technopreneurship.',
+                        'Higher reputable publications and IP/Patents in networks and intelligent systems.',
+                        'Deployment of network infrastructure and intelligent solutions for communities and MSMEs.',
+                        'PPEPP quality assurance, accreditation growth, industry partnerships, and IT service units.'
+                    ],
+                    kompetensi: ['Rekayasa Jaringan Komputer', 'Keamanan Siber', 'Sistem Cerdas & AI', 'Cloud Computing & IoT', 'Technopreneurship & IMTAQ'],
+                    kompetensiEn: ['Computer Network Engineering', 'Cybersecurity', 'Intelligent Systems & AI', 'Cloud Computing & IoT', 'Technopreneurship & IMTAQ'],
+                    matkul: ['Komunikasi Data & Jaringan', 'Keamanan Jaringan & Siber', 'Kecerdasan Buatan (AI)', 'Machine Learning', 'Pemrograman Berorientasi Obyek', 'Struktur Data & Algoritma', 'Cloud Computing & IoT', 'Sistem Operasi'],
+                    matkulEn: ['Data Communications & Networks', 'Network & Cybersecurity', 'Artificial Intelligence (AI)', 'Machine Learning', 'Object-Oriented Programming', 'Data Structures & Algorithms', 'Cloud Computing & IoT', 'Operating Systems']
+                },
+                {
+                    id: 'si',
+                    nama: 'S1 Sistem Informasi (SI)',
+                    namaEn: 'B.Sc. in Information Systems (SI)',
+                    badge: 'IS Development',
+                    badgeEn: 'IS Development',
+                    kaprodi: 'Firdha Aprilyani, S.Kom., M.Kom.',
+                    icon: 'database',
+                    colorClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                    visi: 'Menjadi program studi yang Unggul dan Berjiwa Kewirausahaan yang Berlandaskan Iman dan Taqwa (IMTAQ) dalam Pengembangan Sistem Informasi (IS Development) di Tingkat Nasional pada Tahun 2040.',
+                    visiEn: 'To become an Excellent and Entrepreneurial study program grounded in IMTAQ in Information Systems Development (IS Development) at the National Level by 2040.',
+                    misi: [
+                        'Menyelenggarakan pendidikan tinggi di bidang Sistem Informasi dengan keunggulan pada Pengembangan Sistem Informasi (IS Development) yang berkualitas, adaptif terhadap kebutuhan transformasi digital dan tata kelola teknologi informasi, serta berlandaskan nilai-nilai IMTAQ dan jiwa kewirausahaan.',
+                        'Melaksanakan penelitian inovatif dan terapan di bidang Pengembangan Sistem Informasi yang berkontribusi pada pengembangan ilmu pengetahuan, teknologi, serta solusi bagi kebutuhan industri, organisasi, dan masyarakat.',
+                        'Melaksanakan pengabdian kepada masyarakat yang solutif dan berkelanjutan melalui perancangan serta penerapan sistem informasi tepat guna dan pemberdayaan kewirausahaan digital masyarakat.',
+                        'Mengembangkan tata kelola program studi yang transparan, akuntabel, dan berorientasi pada penjaminan mutu berkelanjutan dan kemandirian kelembagaan.'
+                    ],
+                    misiEn: [
+                        'Deliver quality Information Systems education focused on IS Development, adaptive to digital transformation and IT governance, grounded in IMTAQ and entrepreneurship.',
+                        'Conduct innovative applied research in IS Development serving industry, organizations, and society.',
+                        'Carry out sustainable community service through appropriate information systems and digital entrepreneurship empowerment.',
+                        'Develop transparent, accountable governance with continuous quality assurance and institutional autonomy.'
+                    ],
+                    tujuan: [
+                        'Menghasilkan lulusan Sarjana Sistem Informasi yang kompeten dalam analisis, perancangan, tata kelola, dan pengembangan sistem informasi (IS Development), inovatif, berkarakter IMTAQ, memiliki jiwa technopreneurship, serta berdaya saing di tingkat nasional.',
+                        'Meningkatkan kuantitas dan kualitas karya penelitian, publikasi ilmiah bereputasi, serta perolehan Kekayaan Intelektual (HaKI/Paten) dosen dan mahasiswa pada bidang pengembangan sistem informasi.',
+                        'Mewujudkan program pengabdian kepada masyarakat berbasis hilirisasi sistem informasi yang berdampak nyata terhadap efisiensi operasional dan kemandirian mitra maupun UMKM.',
+                        'Terwujudnya sistem tata pamong dan tata kelola program studi yang transparan, akuntabel, berbasis penjaminan mutu berkelanjutan (SPMI), serta mendukung kemandirian kelembagaan.'
+                    ],
+                    tujuanEn: [
+                        'Graduate IMTAQ-grounded, technopreneurial IS professionals skilled in analysis, design, governance, and IS Development.',
+                        'Increase reputable research publications and IP/Patents in information systems development.',
+                        'Deliver IS commercialization that boosts operational efficiency and MSME resilience.',
+                        'Maintain SPMI-based, transparent, accountable governance supporting institutional independence.'
+                    ],
+                    sasaran: [
+                        'Kurikulum OBE fokus Pengembangan Sistem Informasi (IS Development) terintegrasi IMTAQ dan technopreneurship.',
+                        'Peningkatan publikasi bereputasi serta HaKI/Paten dosen-mahasiswa di bidang pengembangan sistem informasi.',
+                        'Pengembangan dan penerapan solusi sistem informasi tepat guna bagi organisasi masyarakat dan UMKM.',
+                        'Penjaminan mutu berkelanjutan (PPEPP), peningkatan akreditasi, kemitraan industri, dan unit layanan TI.'
+                    ],
+                    sasaranEn: [
+                        'OBE curriculum focused on IS Development integrated with IMTAQ and technopreneurship.',
+                        'Higher reputable publications and IP/Patents in information systems development.',
+                        'Deployment of practical information systems for community organizations and MSMEs.',
+                        'PPEPP quality assurance, accreditation growth, industry partnerships, and IT service units.'
+                    ],
+                    kompetensi: [
+                        'Programmer & Pengembang Aplikasi Web/Mobile (Full-Stack Web & App Developer)',
+                        'Analisis & Perancangan SI',
+                        'Tata Kelola & Audit TI',
+                        'Manajemen Proyek SI',
+                        'Bisnis Digital & E-Commerce',
+                        'Technopreneurship & IMTAQ'
+                    ],
+                    kompetensiEn: [
+                        'Programmer & Web/Mobile App Developer (Full-Stack Web & App Developer)',
+                        'IS Analysis & Design',
+                        'IT Governance & Audit',
+                        'IS Project Management',
+                        'Digital Business & E-Commerce',
+                        'Technopreneurship & IMTAQ'
+                    ],
+                    matkul: [
+                        'Pemrograman Web',
+                        'Pemrograman Aplikasi Mobile / App',
+                        'Pemrograman Berorientasi Obyek (PBO)',
+                        'Algoritma & Struktur Data',
+                        'Konsep Sistem Informasi',
+                        'Metodologi Pengembangan SI',
+                        'Analisis & Perancangan SI',
+                        'Tata Kelola TI',
+                        'Audit Sistem Informasi',
+                        'Sistem Informasi Akuntansi',
+                        'Manajemen Proyek SI',
+                        'E-Business & E-Commerce',
+                        'Manajemen Sains'
+                    ],
+                    matkulEn: [
+                        'Web Programming',
+                        'Mobile / App Programming',
+                        'Object-Oriented Programming (OOP)',
+                        'Algorithms & Data Structures',
+                        'Information Systems Concepts',
+                        'IS Development Methodology',
+                        'IS Analysis & Design',
+                        'IT Governance',
+                        'Information Systems Audit',
+                        'Accounting Information Systems',
+                        'IS Project Management',
+                        'E-Business & E-Commerce',
+                        'Management Science'
+                    ]
+                },
+                {
+                    id: 'dkv',
+                    nama: 'S1 Desain Komunikasi Visual (DKV)',
+                    namaEn: 'B.Des. in Visual Communication Design (DKV)',
+                    badge: 'ICT & Kearifan Lokal',
+                    badgeEn: 'ICT & Local Heritage',
+                    kaprodi: 'Abidin M. Noor, S.Ds., M.Ds.',
+                    icon: 'palette',
+                    colorClass: 'bg-amber-50 text-amber-700 border-amber-200',
+                    visi: 'Menjadi program studi yang kompetitif dan unggul dalam menghasilkan profil khas lulusan yang kreatif, inovatif, kompeten, dan berwawasan modern berbasis Information and Communication Technology (ICT), yang dilandasi IPTEK, IMTAQ, dan kewirausahaan, serta berbudi pekerti luhur dan mencintai kearifan lokal kultur Indonesia di tingkat nasional pada tahun 2040.',
+                    visiEn: 'To become a competitive, leading study program producing creative, innovative, competent, modern ICT-based graduates grounded in science, IMTAQ, and entrepreneurship, with noble character and love for Indonesian cultural heritage at the national level by 2040.',
+                    misi: [
+                        'Menyelenggarakan pendidikan tinggi di bidang Desain Komunikasi Visual berbasis Information and Communication Technology (ICT) yang berkualitas untuk menghasilkan lulusan yang kreatif, inovatif, kompeten, berwawasan modern, serta dilandasi nilai IPTEK, IMTAQ, budi pekerti luhur, jiwa kewirausahaan, dan kecintaan pada kearifan lokal kultur Indonesia.',
+                        'Melaksanakan penelitian dan penciptaan karya desain inovatif berbasis ICT dan kearifan lokal kultur Indonesia yang berkontribusi pada pengembangan ilmu desain, teknologi komunikasi visual, serta solusi bagi industri kreatif dan masyarakat.',
+                        'Melaksanakan pengabdian kepada masyarakat yang solutif dan berkelanjutan melalui pemanfaatan desain komunikasi visual, media digital, pelestarian kearifan lokal, dan pemberdayaan kewirausahaan kreatif masyarakat.',
+                        'Mengembangkan tata kelola program studi yang transparan, akuntabel, dan berorientasi pada penjaminan mutu berkelanjutan dan kemandirian kelembagaan.'
+                    ],
+                    misiEn: [
+                        'Deliver quality ICT-based Visual Communication Design education cultivating creative, innovative, ethical graduates rooted in IMTAQ, entrepreneurship, and Indonesian heritage.',
+                        'Conduct innovative design research and creation blending ICT and Indonesian cultural heritage for creative industries and society.',
+                        'Carry out sustainable community service through visual communication, digital media, heritage preservation, and creative entrepreneurship.',
+                        'Develop transparent, accountable governance with continuous quality assurance and institutional autonomy.'
+                    ],
+                    tujuan: [
+                        'Menghasilkan lulusan Sarjana Desain Komunikasi Visual yang kreatif, inovatif, dan kompeten di bidang komunikasi visual berbasis ICT, berbudi pekerti luhur dengan landasan IPTEK dan IMTAQ, mencintai kearifan lokal kultur Indonesia, berjiwa creativepreneurship, serta kompetitif dan berdaya saing di tingkat nasional.',
+                        'Meningkatkan kuantitas dan kualitas karya penelitian, penciptaan desain inovatif, publikasi ilmiah bereputasi, serta perolehan Kekayaan Intelektual (HaKI/Hak Cipta Karya Desain) dosen dan mahasiswa yang memadukan teknologi ICT dengan kearifan lokal.',
+                        'Mewujudkan program pengabdian kepada masyarakat berbasis hilirisasi karya desain komunikasi visual dan media digital yang berdampak nyata terhadap penguatan jenama (branding) serta kemandirian mitra dan UMKM.',
+                        'Terwujudnya sistem tata pamong dan tata kelola program studi yang transparan, akuntabel, berbasis penjaminan mutu berkelanjutan (SPMI), serta mendukung kemandirian kelembagaan.'
+                    ],
+                    tujuanEn: [
+                        'Graduate creative, innovative, ethical ICT-based DKV designers with creativepreneurship and national competitiveness.',
+                        'Increase design research, reputable publications, and IP/Copyrights blending ICT and local heritage.',
+                        'Deliver branding and digital media commercialization strengthening partners and MSMEs.',
+                        'Maintain SPMI-based, transparent, accountable governance supporting institutional self-reliance.'
+                    ],
+                    sasaran: [
+                        'Kurikulum OBE DKV berbasis ICT terintegrasi IPTEK, IMTAQ, budi pekerti luhur, kearifan lokal, dan creativepreneurship.',
+                        'Peningkatan publikasi bereputasi serta HaKI/Hak Cipta karya desain memadukan ICT dan kearifan lokal.',
+                        'Transformasi desain komunikasi visual berbasis ICT dan kearifan lokal bagi masyarakat serta UMKM.',
+                        'Penjaminan mutu berkelanjutan (PPEPP), peningkatan akreditasi, kemitraan industri, dan unit layanan desain.'
+                    ],
+                    sasaranEn: [
+                        'ICT-based OBE DKV curriculum integrated with science, IMTAQ, ethics, local heritage, and creativepreneurship.',
+                        'Higher reputable publications and design copyrights uniting ICT and local heritage.',
+                        'ICT and heritage-driven visual communication transformation for communities and MSMEs.',
+                        'PPEPP quality assurance, accreditation growth, industry partnerships, and design service units.'
+                    ],
+                    kompetensi: ['Identitas Visual & Branding', 'Desain Media Digital ICT', 'Ilustrasi & Motion Graphics', 'Kearifan Lokal Nusantara', 'Creativepreneurship & IMTAQ'],
+                    kompetensiEn: ['Visual Identity & Branding', 'ICT Digital Media Design', 'Illustration & Motion Graphics', 'Indonesian Cultural Heritage', 'Creativepreneurship & IMTAQ'],
+                    matkul: ['Dasar-Dasar DKV', 'Tipografi & Layout', 'Desain Identitas & Branding', 'Ilustrasi & Komunikasi Visual', 'Desain Berbasis ICT', 'Fotografi & Videografi', 'Motion Graphics & Animasi', 'Kearifan Lokal Indonesia', 'Creativepreneurship'],
+                    matkulEn: ['Fundamentals of DKV', 'Typography & Layout', 'Identity & Branding Design', 'Illustration & Visual Communication', 'ICT-Based Design', 'Photography & Videography', 'Motion Graphics & Animation', 'Indonesian Cultural Heritage', 'Creativepreneurship']
+                }
+            ];
+
+            const LAB_DATA = [
+                {
+                    id: 'lab-pemrograman',
+                    nama: 'Lab Pemrograman',
+                    namaEn: 'Programming Lab',
+                    status: 'Tersedia • Online',
+                    statusEn: 'Available • Online',
+                    jadwal: 'Senin–Sabtu | 08.00–17.00 WIB',
+                    jadwalEn: 'Mon–Sat | 08.00–17.00 WIB',
+                    prodi: 'IF & SI',
+                    icon: 'terminal',
+                    accent: 'bg-emerald-500/20 text-emerald-300',
+                    deskripsi: 'Rekayasa Perangkat Lunak, Web & Mobile, Praktikum PBO & SDLC.',
+                    deskripsiEn: 'Software Engineering, Web & Mobile, OOP & SDLC Practicum.',
+                    perangkat: ['Workstation Core i7', 'Server Git Lokal', 'Dual Monitor'],
+                    modul: ['Algoritma & Struktur Data', 'Pemrograman Berorientasi Objek', 'Aplikasi Web Fullstack', 'Aplikasi Mobile', 'Pengujian Perangkat Lunak'],
+                    modulEn: ['Algorithms & Data Structures', 'Object-Oriented Programming', 'Full-Stack Web Apps', 'Mobile Applications', 'Software Testing'],
+                    software: ['VS Code', 'Android Studio', 'Git / Docker', 'Node.js & Python', 'MySQL / PostgreSQL']
+                },
+                {
+                    id: 'lab-jaringan',
+                    nama: 'Lab Jaringan',
+                    namaEn: 'Networking Lab',
+                    status: 'Tersedia • Online',
+                    statusEn: 'Available • Online',
+                    jadwal: 'Senin–Jumat | 08.00–17.00 WIB',
+                    jadwalEn: 'Mon–Fri | 08.00–17.00 WIB',
+                    prodi: 'IF',
+                    icon: 'network',
+                    accent: 'bg-blue-500/20 text-blue-300',
+                    deskripsi: 'Infrastruktur Jaringan, Keamanan Siber, Sistem Cerdas & IoT.',
+                    deskripsiEn: 'Network Infrastructure, Cybersecurity, Intelligent Systems & IoT.',
+                    perangkat: ['Rack Router & Switch', 'Firewall Appliance', 'IoT Sensor Kit'],
+                    modul: ['Routing & Switching (OSPF, VLAN)', 'Administrasi Server Linux', 'Keamanan Jaringan & Pentesting', 'Simulasi Enterprise', 'IoT & Protokol MQTT'],
+                    modulEn: ['Routing & Switching (OSPF, VLAN)', 'Linux Server Administration', 'Network Security & Pentesting', 'Enterprise Simulation', 'IoT & MQTT Protocols'],
+                    software: ['Cisco Packet Tracer', 'GNS3', 'Wireshark', 'Kali Linux', 'Proxmox']
+                },
+                {
+                    id: 'lab-multimedia',
+                    nama: 'Lab Multimedia',
+                    namaEn: 'Multimedia Lab',
+                    status: 'Tersedia • Studio',
+                    statusEn: 'Available • Studio',
+                    jadwal: 'Senin–Sabtu | 09.00–17.00 WIB',
+                    jadwalEn: 'Mon–Sat | 09.00–17.00 WIB',
+                    prodi: 'DKV & SI',
+                    icon: 'clapperboard',
+                    accent: 'bg-amber-500/20 text-amber-300',
+                    deskripsi: 'Desain Grafis, Motion Graphics, UI/UX & Animasi Digital.',
+                    deskripsiEn: 'Graphic Design, Motion Graphics, UI/UX & Digital Animation.',
+                    perangkat: ['Workstation GPU', 'Pen Tablet Grafis', 'Color-Calibrated Display'],
+                    modul: ['Identitas Visual & Tipografi', 'Motion Graphics & Compositing', 'UI/UX & Prototyping', 'Video Editing & Color Grading', 'Animasi 2D/3D'],
+                    modulEn: ['Visual Identity & Typography', 'Motion Graphics & Compositing', 'UI/UX & Prototyping', 'Video Editing & Color Grading', '2D/3D Animation'],
+                    software: ['Adobe Creative Cloud', 'Figma', 'Blender 3D', 'DaVinci Resolve', 'After Effects']
+                },
+                {
+                    id: 'lab-fotografi',
+                    nama: 'Lab Fotografi',
+                    namaEn: 'Photography Lab',
+                    status: 'Booking Jadwal',
+                    statusEn: 'By Reservation',
+                    jadwal: 'Senin–Jumat | 09.00–16.00 WIB',
+                    jadwalEn: 'Mon–Fri | 09.00–16.00 WIB',
+                    prodi: 'DKV',
+                    icon: 'camera',
+                    accent: 'bg-rose-500/20 text-rose-300',
+                    deskripsi: 'Studio Pencahayaan, Fotografi Produk/Komersial & Visual Storytelling.',
+                    deskripsiEn: 'Lighting Studio, Product/Commercial Photography & Visual Storytelling.',
+                    perangkat: ['DSLR & Mirrorless', 'Studio Strobe Lighting', 'Cyclorama Backdrop'],
+                    modul: ['Eksposur & Tata Cahaya Studio', 'Fotografi Produk & UMKM', 'Potret Editorial', 'Videografi Pendek', 'Digital Darkroom & Retouching'],
+                    modulEn: ['Exposure & Studio Lighting', 'Product & MSME Photography', 'Editorial Portraits', 'Short Videography', 'Digital Darkroom & Retouching'],
+                    software: ['Adobe Lightroom', 'Adobe Photoshop', 'Capture One', 'OBS Studio']
+                },
+                {
+                    id: 'lab-data',
+                    nama: 'Lab Data & Analitika',
+                    namaEn: 'Data & Analytics Lab',
+                    status: 'Tersedia • Cloud',
+                    statusEn: 'Available • Cloud',
+                    jadwal: 'Senin–Sabtu | 08.00–17.00 WIB',
+                    jadwalEn: 'Mon–Sat | 08.00–17.00 WIB',
+                    prodi: 'SI & IF',
+                    icon: 'bar-chart-3',
+                    accent: 'bg-purple-500/20 text-purple-300',
+                    deskripsi: 'Sains Data, Machine Learning, Business Intelligence & Tata Kelola TI.',
+                    deskripsiEn: 'Data Science, Machine Learning, Business Intelligence & IT Governance.',
+                    perangkat: ['High-RAM Compute Node', 'Cluster Simulasi Big Data', 'Display Analitika'],
+                    modul: ['Analisis Data Eksploratif', 'Machine Learning', 'Business Intelligence Dashboard', 'Riset Operasi (QM)', 'Audit SI & Tata Kelola TI'],
+                    modulEn: ['Exploratory Data Analysis', 'Machine Learning', 'Business Intelligence Dashboards', 'Operations Research (QM)', 'IS Audit & IT Governance'],
+                    software: ['Python (Jupyter)', 'Power BI / Tableau', 'RapidMiner', 'POM-QM', 'SQL Server']
+                }
+            ];
+
+            const LEADERSHIP_DATA = [
+                {
+                    initials: 'P',
+                    photo: 'assets/director.jpec',
+                    fallbacks: 'assets/director.jpg,assets/director.jpeg,assets/director.png',
+                    role: 'Dekan FTIKV',
+                    roleEn: 'Dean of FTIKV',
+                    name: 'Purwanto, S.Kom., M.Kom.',
+                    sub: 'NIDN: 0313126902',
+                    subEn: 'NIDN: 0313126902',
+                    badgeClass: 'bg-ista-navy text-ista-gold',
+                    cardClass: 'bg-ista-goldLight border-2 border-ista-gold/70 ring-1 ring-ista-gold/30 shadow-md',
+                    avatarRing: 'border-ista-gold ring-2 ring-ista-gold/40'
+                },
+                {
+                    initials: 'D',
+                    photo: 'assets/darmin.jpec',
+                    fallbacks: 'assets/darmin.jpg,assets/darmin.jpeg,assets/darmin.png',
+                    role: 'Ketua Program Studi Teknik Informatika (IF)',
+                    roleEn: 'Chair of Informatics Engineering (IF)',
+                    name: 'Darmin, S.Kom., M.Kom.',
+                    sub: 'Teknik Informatika',
+                    subEn: 'Informatics Engineering',
+                    badgeClass: 'bg-emerald-50 text-emerald-700',
+                    cardClass: 'bg-ista-slate border border-slate-200',
+                    avatarRing: 'border-slate-200'
+                },
+                {
+                    initials: 'FA',
+                    photo: 'assets/firdha.jpec',
+                    fallbacks: 'assets/firdha.jpg,assets/firdha.jpeg,assets/firdha.png',
+                    role: 'Ketua Program Studi Sistem Informasi (SI)',
+                    roleEn: 'Chair of Information Systems (SI)',
+                    name: 'Firdha Aprilyani, S.Kom., M.Kom.',
+                    sub: 'Sistem Informasi',
+                    subEn: 'Information Systems',
+                    badgeClass: 'bg-blue-50 text-blue-700',
+                    cardClass: 'bg-ista-slate border border-slate-200',
+                    avatarRing: 'border-slate-200'
+                },
+                {
+                    initials: 'AN',
+                    photo: 'assets/abidin.jpec',
+                    fallbacks: 'assets/abidin.jpg,assets/abidin.jpeg,assets/abidin.png',
+                    role: 'Ketua Program Studi Desain Komunikasi Visual (DKV)',
+                    roleEn: 'Chair of Visual Communication Design (DKV)',
+                    name: 'Abidin M. Noor, S.Ds., M.Ds.',
+                    sub: 'Desain Komunikasi Visual',
+                    subEn: 'Visual Communication Design',
+                    badgeClass: 'bg-amber-50 text-amber-700',
+                    cardClass: 'bg-ista-slate border border-slate-200',
+                    avatarRing: 'border-slate-200'
+                },
+                {
+                    initials: 'M',
+                    photo: 'assets/mundirin.jpec',
+                    fallbacks: 'assets/mundirin.jpg,assets/mundirin.jpeg,assets/mundirin.png',
+                    role: 'Ketua LPM',
+                    roleEn: 'Head of Quality Assurance (LPM)',
+                    name: 'Mundirin, S.Kom., M.Kom.',
+                    sub: 'Lembaga Penjaminan Mutu',
+                    subEn: 'Quality Assurance Agency',
+                    badgeClass: 'bg-purple-50 text-purple-700',
+                    cardClass: 'bg-ista-slate border border-slate-200',
+                    avatarRing: 'border-slate-200'
+                }
+            ];
+
+            function clone(obj) {
+                return JSON.parse(JSON.stringify(obj));
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE));
+                        return clone(DEFAULT_STATE);
+                    }
+                    const parsed = JSON.parse(raw);
+                    return {
+                        auth: { ...DEFAULT_STATE.auth, ...(parsed.auth || {}) },
+                        cms: { ...DEFAULT_STATE.cms, ...(parsed.cms || {}) },
+                        news: Array.isArray(parsed.news) && parsed.news.length ? parsed.news : clone(DEFAULT_STATE.news)
+                    };
+                } catch (e) {
+                    return clone(DEFAULT_STATE);
+                }
+            }
+
+            let state = loadState();
+            let currentLang = 'id';
+            let activeVmtsTab = 'visi';
+            let currentSlide = 0;
+            let openProdiId = null;
+            let openLabId = null;
+            let openNewsId = null;
+            let isAdminLoggedIn = false;
+            let toastTimer;
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            function escapeHtml(str) {
+                return String(str || '').replace(/[&<>"']/g, function (m) {
+                    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+                });
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toastText').textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.add('hidden');
+                }, 3200);
+            }
+
+            function getNewsFields(n) {
+                const isEn = currentLang === 'en';
+                const title = isEn ? (n.title_en || n.title_id || n.title || '') : (n.title_id || n.title || n.title_en || '');
+                const category = isEn ? (n.category_en || n.category_id || n.category || '') : (n.category_id || n.category || n.category_en || '');
+                const excerpt = isEn ? (n.excerpt_en || n.excerpt_id || n.excerpt || '') : (n.excerpt_id || n.excerpt || n.excerpt_en || '');
+                const content = isEn ? (n.content_en || n.content_id || n.content || '') : (n.content_id || n.content || n.content_en || '');
+                return { title, category, excerpt, content };
+            }
+
+            function applyCms() {
+                document.querySelectorAll('[data-cms]').forEach(function (el) {
+                    const key = el.getAttribute('data-cms');
+                    if (currentLang === 'en') {
+                        const enMap = {
+                            heroTitle: state.cms.heroTitleEn,
+                            heroSubtitle: state.cms.heroSubtitleEn,
+                            visi: state.cms.visiEn,
+                            hoursWeekday: state.cms.hoursWeekdayEn,
+                            hoursSaturday: state.cms.hoursSaturdayEn
+                        };
+                        if (enMap[key]) {
+                            el.textContent = enMap[key];
+                            return;
+                        }
+                    }
+                    if (state.cms[key] !== undefined) {
+                        el.textContent = state.cms[key];
+                    }
+                });
+                const emailLink = document.getElementById('contactEmailLink');
+                if (emailLink) {
+                    emailLink.href = 'mailto:' + state.cms.email;
+                }
+                const phoneLink = document.getElementById('contactPhoneLink');
+                if (phoneLink) {
+                    const digits = String(state.cms.phone || '').replace(/\D/g, '');
+                    if (digits) {
+                        const intlDigits = digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+                        phoneLink.href = 'tel:+' + intlDigits;
+                    }
+                }
+            }
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const dict = I18N[lang];
+                document.documentElement.lang = dict.html_lang;
+                document.title = 'FTIKV - ISTA';
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+                const btnId = document.getElementById('langBtn-id');
+                const btnEn = document.getElementById('langBtn-en');
+                if (lang === 'id') {
+                    btnId.className = 'px-2.5 py-1 rounded-md bg-ista-navy text-ista-gold transition-all';
+                    btnEn.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-ista-navy transition-all';
+                } else {
+                    btnEn.className = 'px-2.5 py-1 rounded-md bg-ista-navy text-ista-gold transition-all';
+                    btnId.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-ista-navy transition-all';
+                }
+                renderVmtsTab(activeVmtsTab);
+                renderProdi();
+                renderLabs();
+                renderLeadership();
+                renderMatrix();
+                renderNews();
+                applyCms();
+                if (openProdiId) openProdiModal(openProdiId);
+                if (openLabId) openLabModal(openLabId);
+                if (openNewsId) openNewsDetail(openNewsId);
+                lucide.createIcons();
+            }
+
+            function renderVmtsTab(tab) {
+                activeVmtsTab = tab;
+                document.querySelectorAll('.vmts-tab-btn').forEach(function (btn) {
+                    const isActive = btn.getAttribute('data-vmts-tab') === tab;
+                    btn.className = isActive
+                        ? 'vmts-tab-btn flex-1 min-w-[110px] px-4 py-3.5 text-xs sm:text-sm font-bold text-ista-navy border-b-2 border-ista-gold bg-ista-goldLight/70 transition-colors flex items-center justify-center gap-2'
+                        : 'vmts-tab-btn flex-1 min-w-[110px] px-4 py-3.5 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy transition-colors flex items-center justify-center gap-2';
+                });
+
+                const container = document.getElementById('vmtsTabContent');
+                const content = VMTS_CONTENT[currentLang] || VMTS_CONTENT.id;
+                if (tab === 'visi') {
+                    const visionText = currentLang === 'en' ? state.cms.visiEn : state.cms.visi;
+                    container.innerHTML =
+                        '<div class="p-6 sm:p-10 rounded-2xl bg-ista-navy text-white shadow-xl relative overflow-hidden fade-in">' +
+                        '<div class="text-xs font-bold uppercase tracking-wider text-ista-gold mb-2">' + I18N[currentLang].modal_vision + '</div>' +
+                        '<p data-cms="visi" class="text-slate-100 leading-relaxed text-base sm:text-xl font-medium italic">' + escapeHtml(visionText) + '</p>' +
+                        '</div>';
+                } else if (tab === 'misi') {
+                    container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 fade-in">' +
+                        content.misi.map(function (text, i) {
+                            return '<div class="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5 shadow-sm">' +
+                                '<span class="w-7 h-7 rounded-full bg-ista-navy text-ista-gold text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">' + (i + 1) + '</span>' +
+                                '<p class="leading-relaxed">' + escapeHtml(text) + '</p></div>';
+                        }).join('') + '</div>';
+                } else if (tab === 'tujuan') {
+                    container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 fade-in">' +
+                        content.tujuan.map(function (text) {
+                            return '<div class="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5 shadow-sm">' +
+                                '<i data-lucide="check-circle-2" class="w-6 h-6 text-ista-gold shrink-0 mt-0.5"></i>' +
+                                '<p class="leading-relaxed">' + escapeHtml(text) + '</p></div>';
+                        }).join('') + '</div>';
+                } else if (tab === 'sasaran') {
+                    container.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm fade-in">' +
+                        content.sasaran.map(function (item) {
+                            return '<div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">' +
+                                '<span class="inline-block px-2.5 py-0.5 rounded bg-ista-goldLight text-ista-navy text-[11px] font-bold uppercase mb-2">' + item.tag + '</span>' +
+                                '<h4 class="font-bold text-ista-navy mb-1">' + item.title + '</h4>' +
+                                '<p class="leading-relaxed text-slate-600">' + item.desc + '</p></div>';
+                        }).join('') + '</div>';
+                } else {
+                    container.innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm fade-in">' +
+                        content.kompetensi.map(function (item) {
+                            return '<div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm">' +
+                                '<div class="w-10 h-10 rounded-lg bg-ista-navy text-ista-gold flex items-center justify-center mb-3"><i data-lucide="' + item.icon + '" class="w-5 h-5"></i></div>' +
+                                '<h4 class="font-bold text-ista-navy mb-1">' + item.title + '</h4>' +
+                                '<p class="text-xs text-slate-600 leading-relaxed">' + item.desc + '</p></div>';
+                        }).join('') + '</div>';
+                }
+                lucide.createIcons();
+            }
+
+            function renderProdi() {
+                const grid = document.getElementById('prodiGrid');
+                const isEn = currentLang === 'en';
+                grid.innerHTML = PRODI_DATA.map(function (p) {
+                    const title = isEn ? p.namaEn : p.nama;
+                    const badge = isEn ? p.badgeEn : p.badge;
+                    const visi = isEn ? p.visiEn : p.visi;
+                    const matkul = isEn ? p.matkulEn : p.matkul;
+                    return '<div data-open-prodi="' + p.id + '" class="group bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">' +
+                        '<div>' +
+                        '<div class="flex items-start justify-between gap-3 mb-5">' +
+                        '<div class="w-12 h-12 rounded-xl bg-ista-navy text-ista-gold flex items-center justify-center shadow"><i data-lucide="' + p.icon + '" class="w-6 h-6"></i></div>' +
+                        '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ' + p.colorClass + '">' + badge + '</span>' +
+                        '</div>' +
+                        '<h3 class="font-display text-xl font-extrabold text-ista-navy mb-2">' + title + '</h3>' +
+                        '<p class="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-1.5"><i data-lucide="user-check" class="w-4 h-4 text-ista-gold"></i>' + I18N[currentLang].chair_label + ': ' + p.kaprodi + '</p>' +
+                        '<p class="text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">"' + visi + '"</p>' +
+                        '<div class="flex flex-wrap gap-1.5 mb-5">' +
+                        matkul.slice(0, 3).map(function (m) { return '<span class="px-2 py-0.5 rounded bg-ista-slate text-slate-700 text-[11px] font-medium">' + m + '</span>'; }).join('') +
+                        '<span class="px-2 py-0.5 rounded bg-ista-goldLight text-ista-navy text-[11px] font-bold">+' + (matkul.length - 3) + (isEn ? ' Courses' : ' MK') + '</span>' +
+                        '</div></div>' +
+                        '<div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-ista-navy group-hover:text-ista-goldDark transition-colors">' +
+                        '<span>VMTS, ' + (isEn ? 'Competencies & Core Courses' : 'Kompetensi & Mata Kuliah Inti') + '</span>' +
+                        '<i data-lucide="arrow-right" class="w-4 h-4"></i></div></div>';
+                }).join('');
+                grid.querySelectorAll('[data-open-prodi]').forEach(function (card) {
+                    card.addEventListener('click', function () {
+                        openProdiModal(card.getAttribute('data-open-prodi'));
+                    });
+                });
+            }
+
+            function openProdiModal(id) {
+                openProdiId = id;
+                const p = PRODI_DATA.find(function (x) { return x.id === id; });
+                if (!p) return;
+                const isEn = currentLang === 'en';
+                const dict = I18N[currentLang];
+                document.getElementById('prodiModalTitle').textContent = isEn ? p.namaEn : p.nama;
+                const visi = isEn ? p.visiEn : p.visi;
+                const misi = isEn ? p.misiEn : p.misi;
+                const tujuan = isEn ? p.tujuanEn : p.tujuan;
+                const sasaran = isEn ? p.sasaranEn : p.sasaran;
+                const kompetensi = isEn ? p.kompetensiEn : p.kompetensi;
+                const matkul = isEn ? p.matkulEn : p.matkul;
+                document.getElementById('prodiModalBody').innerHTML =
+                    '<div class="p-4 rounded-xl bg-ista-slate border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                    '<div><div class="text-xs font-semibold text-slate-500 uppercase">' + dict.chair_label + '</div><div class="text-base font-bold text-ista-navy mt-0.5">' + p.kaprodi + '</div></div>' +
+                    '<span class="px-3 py-1 rounded-full text-xs font-bold border self-start sm:self-auto ' + p.colorClass + '">' + (isEn ? p.badgeEn : p.badge) + '</span></div>' +
+                    '<div class="p-4 rounded-xl bg-ista-navy text-white"><div class="text-xs font-bold uppercase text-ista-gold mb-1.5">' + dict.modal_vision + '</div><p class="text-xs sm:text-sm leading-relaxed text-slate-100 italic">"' + visi + '"</p></div>' +
+                    '<div><h4 class="text-sm font-bold text-ista-navy mb-2">' + dict.modal_mission + '</h4><ol class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-decimal list-inside">' + misi.map(function (m) { return '<li class="leading-relaxed">' + m + '</li>'; }).join('') + '</ol></div>' +
+                    '<div><h4 class="text-sm font-bold text-ista-navy mb-2">' + dict.modal_objectives + '</h4><ol class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-decimal list-inside">' + tujuan.map(function (t) { return '<li class="leading-relaxed">' + t + '</li>'; }).join('') + '</ol></div>' +
+                    '<div><h4 class="text-sm font-bold text-ista-navy mb-2">' + dict.modal_targets + '</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' + sasaran.map(function (s) { return '<div class="p-3 rounded-lg bg-ista-slate border border-slate-200 text-xs text-slate-700 leading-relaxed">' + s + '</div>'; }).join('') + '</div></div>' +
+                    '<div><h4 class="text-sm font-bold text-ista-navy mb-2">' + dict.modal_competencies + '</h4><div class="flex flex-wrap gap-2">' + kompetensi.map(function (k) { return '<span class="px-3 py-1.5 rounded-lg bg-ista-goldLight border border-ista-gold/40 text-xs font-semibold text-ista-navy">' + k + '</span>'; }).join('') + '</div></div>' +
+                    '<div><h4 class="text-sm font-bold text-ista-navy mb-2">' + dict.modal_courses + '</h4><div class="flex flex-wrap gap-2">' + matkul.map(function (m) { return '<span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">' + m + '</span>'; }).join('') + '</div></div>';
+                openModal('prodiModal');
+            }
+
+            function renderMatrix() {
+                const isEn = currentLang === 'en';
+                document.getElementById('alignmentMatrixTable').innerHTML =
+                    '<thead><tr class="bg-ista-navy text-white">' +
+                    '<th class="p-4 font-bold w-48">' + (isEn ? 'VMTS Dimension' : 'Dimensi VMTS') + '</th>' +
+                    '<th class="p-4 font-bold">FTIKV</th>' +
+                    '<th class="p-4 font-bold">' + (isEn ? 'Informatics Engineering (IF)' : 'Teknik Informatika (IF)') + '</th>' +
+                    '<th class="p-4 font-bold">' + (isEn ? 'Information Systems (SI)' : 'Sistem Informasi (SI)') + '</th>' +
+                    '<th class="p-4 font-bold">' + (isEn ? 'Visual Communication Design (DKV)' : 'Desain Komunikasi Visual (DKV)') + '</th></tr></thead>' +
+                    '<tbody class="divide-y divide-slate-200">' +
+                    '<tr><td class="p-4 font-bold text-ista-navy bg-slate-50">' + (isEn ? 'Core Scientific Focus' : 'Fokus Keilmuan Utama') + '</td><td class="p-4">' + (isEn ? 'Information Technology & Visual Communication' : 'Teknologi Informasi dan Komunikasi Visual') + '</td><td class="p-4">' + (isEn ? 'Networks & Intelligent Systems' : 'Jaringan dan Sistem Cerdas') + '</td><td class="p-4">' + (isEn ? 'Information Systems Development (IS Development)' : 'Pengembangan Sistem Informasi (IS Development)') + '</td><td class="p-4">' + (isEn ? 'ICT-Based DKV & Indonesian Cultural Heritage' : 'DKV berbasis ICT & Kearifan Lokal Kultur Indonesia') + '</td></tr>' +
+                    '<tr><td class="p-4 font-bold text-ista-navy bg-slate-50">' + (isEn ? 'Values & Graduate Profile' : 'Nilai & Karakter') + '</td><td class="p-4">' + (isEn ? 'Excellent, Innovative, Entrepreneurial, IMTAQ' : 'Unggul, Inovatif, Kewirausahaan, IMTAQ') + '</td><td class="p-4">' + (isEn ? 'Excellent, Entrepreneurial, IMTAQ' : 'Unggul, Kewirausahaan, IMTAQ') + '</td><td class="p-4">' + (isEn ? 'Excellent, Entrepreneurial, IMTAQ' : 'Unggul, Kewirausahaan, IMTAQ') + '</td><td class="p-4">' + (isEn ? 'Competitive, Creative, Innovative, Modern, Science, IMTAQ, Noble Character' : 'Kompetitif, Kreatif, Inovatif, Modern, IPTEK, IMTAQ, Budi Pekerti Luhur') + '</td></tr>' +
+                    '<tr><td class="p-4 font-bold text-ista-navy bg-slate-50">' + (isEn ? 'Time Horizon' : 'Horizon Waktu') + '</td><td class="p-4 font-semibold text-ista-navy">' + (isEn ? 'National Level by 2040' : 'Nasional Tahun 2040') + '</td><td class="p-4 font-semibold text-ista-navy">' + (isEn ? 'National Level by 2040' : 'Nasional Tahun 2040') + '</td><td class="p-4 font-semibold text-ista-navy">' + (isEn ? 'National Level by 2040' : 'Nasional Tahun 2040') + '</td><td class="p-4 font-semibold text-ista-navy">' + (isEn ? 'National Level by 2040' : 'Nasional Tahun 2040') + '</td></tr>' +
+                    '</tbody>';
+            }
+
+            function renderLabs() {
+                const grid = document.getElementById('labGrid');
+                const isEn = currentLang === 'en';
+                grid.innerHTML = LAB_DATA.map(function (lab) {
+                    const name = isEn ? lab.namaEn : lab.nama;
+                    const status = isEn ? lab.statusEn : lab.status;
+                    const schedule = isEn ? lab.jadwalEn : lab.jadwal;
+                    const desc = isEn ? lab.deskripsiEn : lab.deskripsi;
+                    return '<div class="group p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-ista-gold/60 transition-all flex flex-col justify-between">' +
+                        '<div><div class="flex items-start justify-between gap-3 mb-4">' +
+                        '<div class="w-12 h-12 rounded-xl ' + lab.accent + ' flex items-center justify-center shadow"><i data-lucide="' + lab.icon + '" class="w-6 h-6"></i></div>' +
+                        '<div class="flex flex-col items-end gap-1"><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-bold text-emerald-300">' + status + '</span><span class="text-[11px] font-semibold text-ista-gold">' + lab.prodi + '</span></div></div>' +
+                        '<h3 class="font-display text-lg font-bold text-white mb-1.5">' + name + '</h3>' +
+                        '<p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">' + desc + '</p>' +
+                        '<div class="text-[11px] text-slate-400 flex items-center gap-1.5 mb-3"><i data-lucide="clock" class="w-3.5 h-3.5 text-ista-gold"></i><span>' + schedule + '</span></div>' +
+                        '<div class="flex flex-wrap gap-1.5 mb-5">' + lab.perangkat.map(function (item) { return '<span class="px-2 py-0.5 rounded bg-white/10 text-slate-200 text-[11px]">' + item + '</span>'; }).join('') + '</div></div>' +
+                        '<button type="button" data-open-lab="' + lab.id + '" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-ista-gold hover:text-ista-navy text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-white/15 hover:border-ista-gold">' +
+                        I18N[currentLang].detail_lab + '<i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button></div>';
+                }).join('');
+                grid.querySelectorAll('[data-open-lab]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        openLabModal(btn.getAttribute('data-open-lab'));
+                    });
+                });
+            }
+
+            function openLabModal(id) {
+                openLabId = id;
+                const lab = LAB_DATA.find(function (x) { return x.id === id; });
+                if (!lab) return;
+                const isEn = currentLang === 'en';
+                const dict = I18N[currentLang];
+                document.getElementById('labModalTitle').textContent = isEn ? lab.namaEn : lab.nama;
+                const modul = isEn ? lab.modulEn : lab.modul;
+                document.getElementById('labModalBody').innerHTML =
+                    '<div class="p-4 rounded-xl bg-ista-slate border border-slate-200"><div class="text-sm font-semibold text-ista-navy">' + (isEn ? lab.deskripsiEn : lab.deskripsi) + '</div><div class="text-xs text-slate-500 mt-1">' + (isEn ? lab.jadwalEn : lab.jadwal) + ' • ' + (isEn ? 'Programs' : 'Prodi') + ': ' + lab.prodi + '</div></div>' +
+                    '<div><h4 class="text-sm font-bold text-ista-navy mb-2">' + dict.lab_modules + '</h4><ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc list-inside">' + modul.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul></div>' +
+                    '<div><h4 class="text-sm font-bold text-ista-navy mb-2">' + dict.lab_tools + '</h4><div class="flex flex-wrap gap-2">' + lab.software.map(function (s) { return '<span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">' + s + '</span>'; }).join('') + '</div></div>';
+                openModal('labModal');
+            }
+
+            function renderLeadership() {
+                const isEn = currentLang === 'en';
+                document.getElementById('leadershipGrid').innerHTML = LEADERSHIP_DATA.map(function (person) {
+                    const roleText = isEn ? person.roleEn : person.role;
+                    const subText = isEn ? person.subEn : person.sub;
+                    return '<div class="p-5 rounded-2xl ' + person.cardClass + ' text-center shadow-sm flex flex-col items-center">' +
+                        '<div class="relative w-20 h-20 mx-auto rounded-full overflow-hidden mb-3.5 border-2 ' + person.avatarRing + ' bg-ista-navy text-ista-gold shadow-sm shrink-0 flex items-center justify-center">' +
+                        '<img src="' + person.photo + '" alt="' + escapeHtml(person.name) + '" data-fallbacks="' + person.fallbacks + '" onerror="handleAssetFallback(this)" class="w-full h-full object-cover object-top">' +
+                        '<span data-fallback-initials class="hidden font-extrabold text-xl tracking-wide text-ista-gold">' + person.initials + '</span>' +
+                        '</div>' +
+                        '<div class="inline-block px-2.5 py-0.5 rounded-full ' + person.badgeClass + ' text-[10px] font-bold mb-2 leading-tight">' + roleText + '</div>' +
+                        '<h4 class="font-bold text-ista-navy text-sm leading-snug">' + person.name + '</h4>' +
+                        '<p class="text-[11px] text-slate-500 mt-1">' + subText + '</p></div>';
+                }).join('');
+            }
+
+            function getLocalizedNews(n) {
+                const isEn = currentLang === 'en';
+                return {
+                    title: (isEn && n.title_en) ? n.title_en : n.title,
+                    category: (isEn && n.category_en) ? n.category_en : n.category,
+                    excerpt: (isEn && n.excerpt_en) ? n.excerpt_en : n.excerpt,
+                    content: (isEn && n.content_en) ? n.content_en : n.content
+                };
+            }
+
+            function renderNews() {
+                const grid = document.getElementById('newsGrid');
+                if (!state.news.length) {
+                    grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-500">' + (currentLang === 'en' ? 'No news available.' : 'Belum ada berita.') + '</div>';
+                } else {
+                    grid.innerHTML = state.news.map(function (n) {
+                        const loc = getLocalizedNews(n);
+                        return '<article data-open-news="' + n.id + '" class="group bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between">' +
+                            '<div><div class="flex items-center justify-between gap-2 mb-4">' +
+                            '<span class="px-2.5 py-1 rounded-full bg-ista-goldLight text-ista-navy text-[11px] font-bold uppercase">' + escapeHtml(loc.category) + '</span>' +
+                            '<span class="text-xs text-slate-400 flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i>' + escapeHtml(n.date) + '</span></div>' +
+                            '<h3 class="text-lg font-bold text-ista-navy leading-snug mb-2 group-hover:text-blue-800 transition-colors">' + escapeHtml(loc.title) + '</h3>' +
+                            '<p class="text-sm text-slate-600 leading-relaxed">' + escapeHtml(loc.excerpt) + '</p></div>' +
+                            '<div class="mt-5 pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-bold text-ista-navy group-hover:text-ista-goldDark">' +
+                            I18N[currentLang].read_more + ' <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div></article>';
+                    }).join('');
+                    grid.querySelectorAll('[data-open-news]').forEach(function (card) {
+                        card.addEventListener('click', function () {
+                            openNewsDetail(card.getAttribute('data-open-news'));
+                        });
+                    });
+                }
+                renderHeroSlider();
+                lucide.createIcons();
+            }
+
+            function renderHeroSlider() {
+                const container = document.getElementById('heroSliderContent');
+                const dots = document.getElementById('heroSliderDots');
+                if (!state.news.length) {
+                    container.innerHTML = '';
+                    dots.innerHTML = '';
+                    return;
+                }
+                if (currentSlide >= state.news.length) currentSlide = 0;
+                const item = state.news[currentSlide];
+                const loc = getLocalizedNews(item);
+                container.innerHTML =
+                    '<div class="fade-in space-y-3">' +
+                    '<span class="inline-block px-2.5 py-0.5 rounded-full bg-ista-gold text-ista-navy text-[11px] font-bold uppercase">' + escapeHtml(loc.category) + '</span>' +
+                    '<h3 class="text-lg sm:text-xl font-bold leading-snug text-white">' + escapeHtml(loc.title) + '</h3>' +
+                    '<p class="text-sm text-slate-300 leading-relaxed">' + escapeHtml(loc.excerpt) + '</p></div>' +
+                    '<div class="pt-3 flex items-center justify-between">' +
+                    '<span class="text-xs text-slate-400">' + escapeHtml(item.date) + '</span>' +
+                    '<button type="button" id="sliderReadBtn" class="text-xs font-bold text-ista-gold hover:underline flex items-center gap-1">' + I18N[currentLang].read_more + ' <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button></div>';
+                dots.innerHTML = state.news.map(function (_, idx) {
+                    return '<button type="button" data-slide="' + idx + '" class="h-1.5 rounded-full transition-all ' + (idx === currentSlide ? 'w-6 bg-ista-gold' : 'w-2 bg-white/30 hover:bg-white/50') + '" aria-label="Slide ' + (idx + 1) + '"></button>';
+                }).join('');
+                document.getElementById('sliderReadBtn').addEventListener('click', function () {
+                    openNewsDetail(item.id);
+                });
+                dots.querySelectorAll('[data-slide]').forEach(function (dot) {
+                    dot.addEventListener('click', function () {
+                        currentSlide = Number(dot.getAttribute('data-slide'));
+                        renderHeroSlider();
+                        lucide.createIcons();
+                    });
+                });
+            }
+
+            function openNewsDetail(id) {
+                openNewsId = id;
+                const n = state.news.find(function (x) { return x.id === id; });
+                if (!n) return;
+                const loc = getLocalizedNews(n);
+                document.getElementById('newsDetailCategory').textContent = loc.category;
+                document.getElementById('newsDetailTitle').textContent = loc.title;
+                document.getElementById('newsDetailDate').textContent = n.date;
+                document.getElementById('newsDetailContent').textContent = loc.content;
+                openModal('newsDetailModal');
+            }
+
+            function renderAdminNewsList() {
+                const list = document.getElementById('adminNewsList');
+                list.innerHTML = state.news.map(function (n) {
+                    const f = getNewsFields(n);
+                    return '<div class="p-3.5 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                        '<div><span class="px-2 py-0.5 rounded bg-ista-goldLight text-ista-navy text-[10px] font-bold uppercase mr-2">' + escapeHtml(f.category) + '</span>' +
+                        '<span class="text-[11px] text-slate-400">' + escapeHtml(n.date) + '</span>' +
+                        '<div class="font-bold text-sm text-ista-navy mt-1">' + escapeHtml(f.title) + '</div></div>' +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                        '<button type="button" data-edit-news="' + n.id + '" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold">' + (currentLang === 'en' ? 'Edit' : 'Edit') + '</button>' +
+                        '<button type="button" data-del-news="' + n.id + '" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold">' + (currentLang === 'en' ? 'Delete' : 'Hapus') + '</button>' +
+                        '</div></div>';
+                }).join('');
+
+                list.querySelectorAll('[data-edit-news]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const n = state.news.find(function (x) { return x.id === btn.getAttribute('data-edit-news'); });
+                        if (!n) return;
+                        document.getElementById('newsEditId').value = n.id;
+                        document.getElementById('newsTitleInput').value = n.title_id || n.title || '';
+                        document.getElementById('newsTitleEnInput').value = n.title_en || '';
+                        document.getElementById('newsCategoryInput').value = n.category_id || n.category || 'Pengumuman';
+                        document.getElementById('newsDateInput').value = n.date || '';
+                        document.getElementById('newsExcerptInput').value = n.excerpt_id || n.excerpt || '';
+                        document.getElementById('newsExcerptEnInput').value = n.excerpt_en || '';
+                        document.getElementById('newsContentInput').value = n.content_id || n.content || '';
+                        document.getElementById('newsContentEnInput').value = n.content_en || '';
+                        document.getElementById('newsFormTitle').querySelector('span').textContent = I18N[currentLang].admin_edit_news;
+                    });
+                });
+
+                list.querySelectorAll('[data-del-news]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const id = btn.getAttribute('data-del-news');
+                        state.news = state.news.filter(function (x) { return x.id !== id; });
+                        saveState();
+                        renderNews();
+                        renderAdminNewsList();
+                        showToast(I18N[currentLang].toast_news_deleted);
+                    });
+                });
+            }
+
+            function populateCmsForm() {
+                document.getElementById('cmsHeroTitle').value = state.cms.heroTitle;
+                document.getElementById('cmsHeroSubtitle').value = state.cms.heroSubtitle;
+                document.getElementById('cmsVisi').value = state.cms.visi;
+                document.getElementById('cmsAddress').value = state.cms.address;
+                document.getElementById('cmsEmail').value = state.cms.email;
+                document.getElementById('cmsPhone').value = state.cms.phone;
+                document.getElementById('cmsHoursWeekday').value = state.cms.hoursWeekday;
+                document.getElementById('cmsHoursSaturday').value = state.cms.hoursSaturday;
+                document.getElementById('cmsNewPassword').value = '';
+            }
+
+            function switchAdminTab(tab) {
+                const isNews = tab === 'news';
+                document.getElementById('adminTabPanel-news').classList.toggle('hidden', !isNews);
+                document.getElementById('adminTabPanel-cms').classList.toggle('hidden', isNews);
+                document.getElementById('adminTabBtn-news').className = isNews
+                    ? 'flex-1 px-4 py-3 text-xs sm:text-sm font-bold text-ista-navy border-b-2 border-ista-gold bg-white flex items-center justify-center gap-2 transition-colors'
+                    : 'flex-1 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy flex items-center justify-center gap-2 transition-colors';
+                document.getElementById('adminTabBtn-cms').className = !isNews
+                    ? 'flex-1 px-4 py-3 text-xs sm:text-sm font-bold text-ista-navy border-b-2 border-ista-gold bg-white flex items-center justify-center gap-2 transition-colors'
+                    : 'flex-1 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-ista-navy flex items-center justify-center gap-2 transition-colors';
+                if (!isNews) populateCmsForm();
+                lucide.createIcons();
+            }
+
+            function openModal(id) {
+                document.getElementById(id).classList.remove('hidden');
+                lucide.createIcons();
+            }
+
+            function closeModal(id) {
+                document.getElementById(id).classList.add('hidden');
+                if (id === 'prodiModal') openProdiId = null;
+                if (id === 'labModal') openLabId = null;
+                if (id === 'newsDetailModal') openNewsId = null;
+            }
+
+            function openAdminModal() {
+                document.getElementById('adminLoginError').classList.add('hidden');
+                if (isAdminLoggedIn) {
+                    document.getElementById('adminLoginForm').classList.add('hidden');
+                    document.getElementById('adminDashboard').classList.remove('hidden');
+                    document.getElementById('adminLogoutBtn').classList.remove('hidden');
+                    document.getElementById('adminModalTitle').textContent = currentLang === 'en' ? 'FTIKV Admin Panel' : 'Panel Admin FTIKV';
+                    renderAdminNewsList();
+                    populateCmsForm();
+                } else {
+                    document.getElementById('adminLoginForm').classList.remove('hidden');
+                    document.getElementById('adminDashboard').classList.add('hidden');
+                    document.getElementById('adminLogoutBtn').classList.add('hidden');
+                    document.getElementById('adminModalTitle').textContent = currentLang === 'en' ? 'FTIKV Admin Sign In' : 'Login Admin FTIKV';
+                }
+                openModal('adminModal');
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                applyLanguage('id');
+
+                // Desktop Profile dropdown
+                const profileBtn = document.getElementById('profileDropdownBtn');
+                const profileMenu = document.getElementById('profileDropdownMenu');
+                const profileChevron = document.getElementById('profileDropdownChevron');
+                const profileWrapper = document.getElementById('profileDropdownWrapper');
+                if (profileBtn && profileMenu) {
+                    profileBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        const isOpen = !profileMenu.classList.contains('hidden');
+                        profileMenu.classList.toggle('hidden', isOpen);
+                        profileBtn.setAttribute('aria-expanded', String(!isOpen));
+                        profileChevron.classList.toggle('rotate-180', !isOpen);
+                    });
+                    profileMenu.querySelectorAll('.dropdown-item').forEach(function (item) {
+                        item.addEventListener('click', function () {
+                            profileMenu.classList.add('hidden');
+                            profileBtn.setAttribute('aria-expanded', 'false');
+                            profileChevron.classList.remove('rotate-180');
+                        });
+                    });
+                    document.addEventListener('click', function (e) {
+                        if (profileWrapper && !profileWrapper.contains(e.target)) {
+                            profileMenu.classList.add('hidden');
+                            profileBtn.setAttribute('aria-expanded', 'false');
+                            profileChevron.classList.remove('rotate-180');
+                        }
+                    });
+                }
+
+                // Mobile menu
+                document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+                    document.getElementById('mobileMenu').classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        document.getElementById('mobileMenu').classList.add('hidden');
+                    });
+                });
+
+                // Language switcher
+                document.getElementById('langBtn-id').addEventListener('click', function () { applyLanguage('id'); });
+                document.getElementById('langBtn-en').addEventListener('click', function () { applyLanguage('en'); });
+
+                // VMTS tabs
+                document.querySelectorAll('.vmts-tab-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        renderVmtsTab(btn.getAttribute('data-vmts-tab'));
+                    });
+                });
+
+                // Hero slider buttons
+                document.getElementById('prevSlideBtn').addEventListener('click', function () {
+                    if (!state.news.length) return;
+                    currentSlide = (currentSlide - 1 + state.news.length) % state.news.length;
+                    renderHeroSlider();
+                    lucide.createIcons();
+                });
+                document.getElementById('nextSlideBtn').addEventListener('click', function () {
+                    if (!state.news.length) return;
+                    currentSlide = (currentSlide + 1) % state.news.length;
+                    renderHeroSlider();
+                    lucide.createIcons();
+                });
+
+                // Lab portal toast
+                document.getElementById('labPortalBtn').addEventListener('click', function () {
+                    showToast(I18N[currentLang].toast_portal);
+                });
+
+                // Contact form
+                document.getElementById('contactForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById('contactName').value.trim();
+                    const topicSelect = document.getElementById('contactTopic');
+                    const topicLabel = topicSelect.options[topicSelect.selectedIndex].text;
+                    e.target.reset();
+                    const msg = I18N[currentLang].toast_contact
+                        .replace('{name}', name)
+                        .replace('{topic}', topicLabel);
+                    showToast(msg);
+                });
+
+                // Close modals
+                document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        closeModal(btn.getAttribute('data-close-modal'));
+                    });
+                });
+
+                // Admin triggers
+                document.getElementById('footerAdminTrigger').addEventListener('click', openAdminModal);
+                document.getElementById('adminShortcutBtn').addEventListener('click', openAdminModal);
+
+                // Admin login submit
+                document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const u = document.getElementById('adminUserInput').value.trim();
+                    const p = document.getElementById('adminPassInput').value;
+                    if (u === state.auth.user && p === state.auth.pass) {
+                        isAdminLoggedIn = true;
+                        document.getElementById('adminShortcutBtn').classList.remove('hidden');
+                        openAdminModal();
+                        showToast(I18N[currentLang].toast_login_ok);
+                    } else {
+                        document.getElementById('adminLoginError').classList.remove('hidden');
+                    }
+                });
+
+                // Admin logout
+                document.getElementById('adminLogoutBtn').addEventListener('click', function () {
+                    isAdminLoggedIn = false;
+                    document.getElementById('adminShortcutBtn').classList.add('hidden');
+                    document.getElementById('adminLoginForm').reset();
+                    closeModal('adminModal');
+                    showToast(I18N[currentLang].toast_logout_ok);
+                });
+
+                // Admin tabs
+                document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        switchAdminTab(btn.getAttribute('data-admin-tab'));
+                    });
+                });
+
+                // News CRUD submit
+                document.getElementById('newsForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const id = document.getElementById('newsEditId').value || ('n-' + Date.now());
+                    const catVal = document.getElementById('newsCategoryInput').value;
+                    const catMap = {
+                        'Pengumuman': 'Announcement',
+                        'Akademik': 'Academics',
+                        'Riset & PkM': 'Research & Service',
+                        'Fasilitas': 'Facilities'
+                    };
+                    const item = {
+                        id: id,
+                        title_id: document.getElementById('newsTitleInput').value.trim(),
+                        title_en: document.getElementById('newsTitleEnInput').value.trim(),
+                        category_id: catVal,
+                        category_en: catMap[catVal] || catVal,
+                        date: document.getElementById('newsDateInput').value.trim(),
+                        excerpt_id: document.getElementById('newsExcerptInput').value.trim(),
+                        excerpt_en: document.getElementById('newsExcerptEnInput').value.trim(),
+                        content_id: document.getElementById('newsContentInput').value.trim(),
+                        content_en: document.getElementById('newsContentEnInput').value.trim()
+                    };
+                    const idx = state.news.findIndex(function (x) { return x.id === id; });
+                    if (idx >= 0) {
+                        state.news[idx] = item;
+                        showToast(I18N[currentLang].toast_news_updated);
+                    } else {
+                        state.news.unshift(item);
+                        showToast(I18N[currentLang].toast_news_saved);
+                    }
+                    saveState();
+                    renderNews();
+                    renderAdminNewsList();
+                    e.target.reset();
+                    document.getElementById('newsEditId').value = '';
+                    document.getElementById('newsFormTitle').querySelector('span').textContent = I18N[currentLang].admin_add_news;
+                });
+
+                document.getElementById('newsResetBtn').addEventListener('click', function () {
+                    document.getElementById('newsForm').reset();
+                    document.getElementById('newsEditId').value = '';
+                    document.getElementById('newsFormTitle').querySelector('span').textContent = I18N[currentLang].admin_add_news;
+                });
+
+                // CMS submit
+                document.getElementById('cmsForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    state.cms = {
+                        ...state.cms,
+                        heroTitle: document.getElementById('cmsHeroTitle').value.trim(),
+                        heroSubtitle: document.getElementById('cmsHeroSubtitle').value.trim(),
+                        visi: document.getElementById('cmsVisi').value.trim(),
+                        address: document.getElementById('cmsAddress').value.trim(),
+                        email: document.getElementById('cmsEmail').value.trim(),
+                        phone: document.getElementById('cmsPhone').value.trim(),
+                        hoursWeekday: document.getElementById('cmsHoursWeekday').value.trim(),
+                        hoursSaturday: document.getElementById('cmsHoursSaturday').value.trim()
+                    };
+                    const newPass = document.getElementById('cmsNewPassword').value.trim();
+                    if (newPass) {
+                        state.auth.pass = newPass;
+                    }
+                    saveState();
+                    applyCms();
+                    document.getElementById('cmsNewPassword').value = '';
+                    showToast(I18N[currentLang].toast_cms_saved);
+                });
+
+                document.getElementById('cmsResetBtn').addEventListener('click', function () {
+                    state.cms = clone(DEFAULT_STATE.cms);
+                    saveState();
+                    populateCmsForm();
+                    applyCms();
+                    showToast(I18N[currentLang].toast_cms_reset);
+                });
+
+                // Auto-rotate hero slider
+                setInterval(function () {
+                    if (state.news.length > 1) {
+                        currentSlide = (currentSlide + 1) % state.news.length;
+                        renderHeroSlider();
+                        lucide.createIcons();
+                    }
+                }, 6000);
+            });
+        })();
+    </script>
+</body>
+</html>
